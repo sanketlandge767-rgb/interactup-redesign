@@ -1,271 +1,1997 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="InteractUp empowers young minds through leadership, innovation and collaboration.">
-    <title>InteractUp | Empowering Young Minds</title>
+    <title>InteractUp — National Student Leadership &amp; Public-Speaking Community</title>
+    <meta name="description" content="InteractUp is a 100% free national-level NGO and student leadership community of 5,000+ members building fearless public speaking, peer mentorship, and startup ideas.">
+    <meta name="theme-color" content="#0F172A">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="InteractUp — Start Where You Are. Speak Without Fear.">
+    <meta property="og:description" content="A 100% free national student leadership and public-speaking community: 5,000+ members, 14+ active initiatives, 400+ business casing outlines solved, and 300+ students helped to conquer stage anxiety.">
+    <meta property="og:site_name" content="InteractUp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="InteractUp — National Student Leadership &amp; Public-Speaking Community">
+    <meta name="twitter:description" content="You don't have to be great to start, but you have to start to be great. Join 5,000+ peers across 14+ free initiatives.">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ccircle cx='22' cy='22' r='7' fill='%23F59E0B'/%3E%3Cpath d='M18 34h8v16h-8zM32 18h8v20c0 4.4 3.6 8 8 8v8c-8.8 0-16-7.2-16-16V18z' fill='%237C3AED'/%3E%3C/svg%3E">
+
+    <!-- Fonts: Space Grotesk + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        try {
+            var savedTheme = localStorage.getItem("interactup-theme");
+            document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+        } catch (e) {
+            document.documentElement.setAttribute("data-theme", "light");
+        }
+    </script>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="app">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="logo">
-            <span class="logo-icon">I</span>
-            <span>InteractUp</span>
-        </div>
-
-        <p class="menu-label">MAIN MENU</p>
-
-        <nav class="navigation">
-            <a href="#home" class="nav-link active">⌂ <span>Home Lounge</span></a>
-            <a href="#immersion" class="nav-link">✦ <span>Immersion</span></a>
-            <a href="#speak" class="nav-link">◉ <span>Speak Booth</span></a>
-            <a href="#events" class="nav-link">▣ <span>Event Gallery</span></a>
-            <a href="#streak" class="nav-link">⚡ <span>Streak Arena</span></a>
-            <a href="#community" class="nav-link">◎ <span>Circle Matches</span></a>
-            <a href="#announcements" class="nav-link">◈ <span>Announcements</span></a>
-            <a href="#committee" class="nav-link">♙ <span>Core Committee</span></a>
-            <a href="#startup" class="nav-link">↗ <span>Startup Launch</span></a>
-            <a href="#mind" class="nav-link">✧ <span>Mind Nutrients</span></a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <p>READY TO MAKE AN IMPACT?</p>
-            <a href="#community" class="sidebar-cta">Join Our Community ↗</a>
-        </div>
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content" id="home">
-
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <div>
-                <span class="breadcrumb">Explore / Home Lounge</span>
-                <h3>Welcome to InteractUp</h3>
+    <!-- Short Brand Loader (max 700ms, skipped on reduced motion) -->
+    <div class="brand-loader" id="brand-loader" aria-hidden="true">
+        <div class="brand-loader-inner">
+            <div class="brand-loader-mark">
+                <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+                    <rect width="64" height="64" rx="16" fill="#0F172A"/>
+                    <circle cx="22" cy="21" r="6" fill="#F59E0B"/>
+                    <rect x="17" y="31" width="10" height="17" rx="3" fill="#7C3AED"/>
+                    <path d="M33 17h10v19c0 4.2 2.8 7 7 7v8c-9.4 0-17-7.6-17-17V17z" fill="#FFF8E7"/>
+                </svg>
+                <span>InteractUp</span>
             </div>
-            <a href="#community" class="join-button">Join Community ↗</a>
-        </header>
+            <div class="brand-loader-track">
+                <div class="brand-loader-bar" id="brand-loader-bar"></div>
+            </div>
+        </div>
+    </div>
 
-        <!-- HERO -->
-        <section class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">✦ YOUR NEXT CHAPTER STARTS HERE</span>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-                <h1>
-                    Ideas become impact.<br>
-                    <span>People become leaders.</span>
-                </h1>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
 
-                <p>
-                    A community where young minds connect,
-                    collaborate and create opportunities
-                    that make a difference.
-                </p>
+    <!-- Sticky Glass Navbar -->
+    <header class="site-header" id="site-header">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="InteractUp Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                        <rect width="64" height="64" rx="16" fill="#0F172A"/>
+                        <circle cx="22" cy="21" r="6" fill="#F59E0B"/>
+                        <rect x="17" y="31" width="10" height="17" rx="3" fill="#7C3AED"/>
+                        <path d="M33 17h10v19c0 4.2 2.8 7 7 7v8c-9.4 0-17-7.6-17-17V17z" fill="#FFF8E7"/>
+                    </svg>
+                </span>
+                <span class="brand-text">InteractUp</span>
+            </a>
 
-                <div class="hero-actions">
-                    <a href="#initiatives" class="primary-button">Explore Initiatives ↗</a>
-                    <a href="#about" class="secondary-button">Discover Our Story</a>
+            <nav class="desktop-nav" aria-label="Primary navigation">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#initiatives" class="nav-link">Initiatives</a>
+                <a href="#experiences" class="nav-link">Experiences</a>
+                <a href="#challenge" class="nav-link">Challenge</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#impact" class="nav-link">Impact</a>
+                <a href="#committee" class="nav-link">Committee</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+                    <svg class="theme-icon theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                    <svg class="theme-icon theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                    <span class="theme-toggle-label">Dark</span>
+                </button>
+                <button type="button" class="btn btn-outline-dark nav-login-btn" id="open-login-btn">Login</button>
+                <a href="#join" class="btn btn-primary nav-cta">Join Free <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav"
+                    aria-label="Toggle navigation menu"
+                >
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-nav" id="mobile-nav" hidden>
+            <nav class="container mobile-nav-links" aria-label="Mobile navigation">
+                <a href="#home" class="mobile-nav-link">Home</a>
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#initiatives" class="mobile-nav-link">Initiatives</a>
+                <a href="#experiences" class="mobile-nav-link">Experiences</a>
+                <a href="#challenge" class="mobile-nav-link">Challenge</a>
+                <a href="#gallery" class="mobile-nav-link">Gallery</a>
+                <a href="#impact" class="mobile-nav-link">Impact</a>
+                <a href="#committee" class="mobile-nav-link">Committee</a>
+                <a href="#faq" class="mobile-nav-link">FAQ</a>
+                <button type="button" class="theme-toggle-btn mobile-theme-toggle" id="mobile-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+                    <svg class="theme-icon theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                    <svg class="theme-icon theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                    <span class="theme-toggle-label">Dark</span>
+                </button>
+                <button type="button" class="btn btn-outline-dark mobile-login-btn" id="mobile-open-login-btn">Member Login (Demo)</button>
+                <a href="#join" class="btn btn-primary mobile-nav-cta">Join Free</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- 1. HERO SECTION (Neo-Brutalist Warm Cream + Navy + Violet) -->
+        <section class="section-cream hero" id="home">
+            <div class="hero-mesh" aria-hidden="true">
+                <span class="mesh-orb mesh-orb-1" data-parallax="0.22"></span>
+                <span class="mesh-orb mesh-orb-2" data-parallax="0.28"></span>
+                <span class="mesh-grid"></span>
+            </div>
+
+            <!-- Floating Hand-Drawn Inline SVG Doodles with Parallax -->
+            <div class="hero-doodles" aria-hidden="true">
+                <svg class="doodle doodle-star" data-parallax="0.25" width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 3L29.5 17.5L45 19L33 29L36.5 44L24 35.5L11.5 44L15 29L3 19L18.5 17.5L24 3Z" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+                <svg class="doodle doodle-heart" data-parallax="0.2" width="40" height="40" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 41C24 41 6 29.5 6 17.5C6 11.7 10.7 7 16.5 7C20 7 22.8 8.7 24 11C25.2 8.7 28 7 31.5 7C37.3 7 42 11.7 42 17.5C42 29.5 24 41 24 41Z" fill="#E11D48" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+                <svg class="doodle doodle-oval" data-parallax="0.3" width="64" height="36" viewBox="0 0 72 40" fill="none">
+                    <ellipse cx="36" cy="20" rx="31" ry="14" transform="rotate(-8 36 20)" stroke="#7C3AED" stroke-width="3" stroke-dasharray="6 5"/>
+                </svg>
+            </div>
+
+            <div class="container hero-layout">
+                <div class="hero-copy">
+                    <span class="eyebrow-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        National NGO &middot; 100% Free Youth Community
+                    </span>
+
+                    <h1 class="hero-headline">
+                        <span class="hero-line" style="--line-i: 0;">You don&rsquo;t have to be great to start,</span>
+                        <span class="hero-line text-accent" style="--line-i: 1;">but you have to start to be great.</span>
+                    </h1>
+
+                    <p class="hero-sub">
+                        InteractUp is a 100% free national student leadership and public-speaking community helping young people conquer stage anxiety, solve real-world cases, and build genuine peer circles.
+                    </p>
+
+                    <div class="hero-cta-row">
+                        <a href="#join" class="btn btn-primary btn-lg">Join the Community &mdash; it&rsquo;s free <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="#speaker-booth" class="btn btn-outline-dark btn-lg">Try the 30-Second Speaker Booth <span class="btn-arrow" aria-hidden="true">&nearr;</span></a>
+                    </div>
+
+                    <div class="hero-stats" aria-label="Community statistics">
+                        <div class="hero-stat" style="--stat-i: 0;">
+                            <strong class="stat-number" data-count="5000" data-suffix="+">5,000+</strong>
+                            <span>Members Online</span>
+                        </div>
+                        <div class="hero-stat" style="--stat-i: 1;">
+                            <strong class="stat-number" data-count="14" data-suffix="+">14+</strong>
+                            <span>Active Initiatives</span>
+                        </div>
+                        <div class="hero-stat" style="--stat-i: 2;">
+                            <strong class="stat-number" data-count="400" data-suffix="+">400+</strong>
+                            <span>Case Outlines Solved</span>
+                        </div>
+                        <div class="hero-stat" style="--stat-i: 3;">
+                            <strong class="stat-number" data-count="100" data-suffix="%">100%</strong>
+                            <span>Free Forever</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pure CSS + SVG Visual Stage Card -->
+                <div class="hero-stage" aria-hidden="true">
+                    <div class="stage-card">
+                        <div class="stage-card-top">
+                            <span class="stage-badge live-badge">Live Practice Format</span>
+                            <span class="stage-timer-pill">00:30</span>
+                        </div>
+                        <p class="stage-prompt-label">Impromptu Stage</p>
+                        <p class="stage-prompt-text">&ldquo;Speak from where you stand. Every voice gets 30 fearless seconds.&rdquo;</p>
+                        <div class="stage-visual-frame">
+                            <div class="stage-bars">
+                                <span></span><span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span><span></span>
+                                <span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="stage-pillars">
+                            <span>Supportive Peer Network</span>
+                            <span>Fluency Chapters</span>
+                            <span>Connect Circle</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="hero-visual">
-                <div class="glow"></div>
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="hero-symbol">I<span>U</span></div>
-                <div class="floating-tag">✦ CONNECT. CREATE. GROW.</div>
+        <!-- 2. MARQUEE STRIP -->
+        <div class="marquee-band" aria-label="Community focus areas">
+            <div class="marquee-track">
+                <span class="marquee-group">Public Speaking &bull; Leadership &bull; Debates &bull; Wellness &bull; Startups &bull; Community &bull; Public Speaking &bull; Leadership &bull; Debates &bull; Wellness &bull; Startups &bull; Community &bull;</span>
+                <span class="marquee-group" aria-hidden="true">Public Speaking &bull; Leadership &bull; Debates &bull; Wellness &bull; Startups &bull; Community &bull; Public Speaking &bull; Leadership &bull; Debates &bull; Wellness &bull; Startups &bull; Community &bull;</span>
+            </div>
+        </div>
+
+        <!-- 3. WHO WE ARE + 3 PILLARS (Light) -->
+        <section class="section-light section-pad" id="about">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">Who We Are</span>
+                    <h2>A 100% free national movement built for real growth, not vanity networking.</h2>
+                    <p class="section-lead">
+                        As a national-level NGO and student leadership community, InteractUp connects 5,000+ active members online and through city experiences including the University Immersion Program (New Delhi edition) &mdash; helping over 300 students conquer stage anxiety without a single fee.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <span class="card-num">Pillar 01</span>
+                        <h3>Supportive Peer Network</h3>
+                        <p>
+                            Genuine peers who listen, give constructive feedback, and grow alongside you. There is no transactional card-swapping ego &mdash; only students and young professionals showing up honestly for one another.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" x2="12" y1="19" y2="22"/>
+                            </svg>
+                        </div>
+                        <span class="card-num">Pillar 02</span>
+                        <h3>Fearless Impromptu Expression</h3>
+                        <p>
+                            Crush stage anxiety through weekly Fluency Chapters, 30-second impromptu rounds, and structured Debates &amp; Battles. You practice thinking on your feet in a safe room before facing bigger stages.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                            </svg>
+                        </div>
+                        <span class="card-num">Pillar 03</span>
+                        <h3>Wellness &amp; Authentic Bonds</h3>
+                        <p>
+                            Ambition works best when mental wellness is protected. Our Connect Circle mixers and small 6&ndash;7 person Mind Nutrients circles create space for honest conversations, balance, and lasting friendships.
+                        </p>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <!-- STATS -->
-        <section class="stats" id="initiatives">
-            <div class="stat-card">
-                <span>✦</span>
-                <h2>14+</h2>
-                <p>Active Initiatives</p>
-            </div>
+        <!-- 4. CHOOSE YOUR PATH — 4 AUDIENCES (Light Surface) -->
+        <section class="section-light-alt section-pad" id="paths">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">Choose Your Path</span>
+                    <h2>Built for four communities moving together.</h2>
+                    <p class="section-lead">
+                        Select who you are to see how InteractUp works for you &mdash; whether you are stepping up to the mic for the first time or collaborating at an institutional scale.
+                    </p>
+                </div>
 
-            <div class="stat-card">
-                <span>◎</span>
-                <h2>Global</h2>
-                <p>Youth Community</p>
-            </div>
+                <div class="path-tabs-wrap reveal">
+                    <div class="path-tablist" role="tablist" aria-label="Choose your audience path">
+                        <span class="path-tab-indicator" id="path-tab-indicator" aria-hidden="true"></span>
+                        <button type="button" class="path-tab active" role="tab" id="tab-students" aria-selected="true" aria-controls="panel-students" data-path="students">
+                            Students
+                        </button>
+                        <button type="button" class="path-tab" role="tab" id="tab-colleges" aria-selected="false" aria-controls="panel-colleges" data-path="colleges">
+                            Colleges
+                        </button>
+                        <button type="button" class="path-tab" role="tab" id="tab-companies" aria-selected="false" aria-controls="panel-companies" data-path="companies">
+                            Companies &amp; Partners
+                        </button>
+                        <button type="button" class="path-tab" role="tab" id="tab-entrepreneurs" aria-selected="false" aria-controls="panel-entrepreneurs" data-path="entrepreneurs">
+                            Entrepreneurs
+                        </button>
+                    </div>
 
-            <div class="stat-card">
-                <span>↗</span>
-                <h2>Unlimited</h2>
-                <p>Growth Opportunities</p>
+                    <div class="path-panels">
+                        <!-- Panel 1: Students -->
+                        <div class="path-panel active" role="tabpanel" id="panel-students" aria-labelledby="tab-students">
+                            <div class="path-panel-grid">
+                                <div>
+                                    <span class="path-badge">For Students &amp; Young Professionals</span>
+                                    <h3>Build fearless communication, structured thinking, and verifiable streaks.</h3>
+                                    <p>
+                                        Whether you freeze on stage or want sharper case-solving instincts, InteractUp gives you weekly practice rooms, supportive mentors, and LinkedIn-verifiable certificates at zero cost.
+                                    </p>
+                                    <a href="#join" class="btn btn-primary path-cta" data-preselect-audience="Student / Young Professional" data-preselect-interest="Fluency Chapters">
+                                        Join as a Student &mdash; Free
+                                    </a>
+                                </div>
+                                <ul class="path-benefits">
+                                    <li>
+                                        <strong>Weekly Fluency Batches &amp; Speaker Booth</strong>
+                                        <span>Conquer stage anxiety with 30-second prompts and real peer feedback every week.</span>
+                                    </li>
+                                    <li>
+                                        <strong>400+ Business Casing Outlines</strong>
+                                        <span>Sharpen analytical structure alongside peers in Debates &amp; Battles and Mind Nutrients.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Certificate Streak System</strong>
+                                        <span>Earn milestone certificates with LinkedIn-verifiable IDs through consistent participation.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Colleges -->
+                        <div class="path-panel" role="tabpanel" id="panel-colleges" aria-labelledby="tab-colleges" hidden>
+                            <div class="path-panel-grid">
+                                <div>
+                                    <span class="path-badge">For Colleges &amp; Educational Institutions</span>
+                                    <h3>Bring high-energy speaking labs and University Immersion to your campus.</h3>
+                                    <p>
+                                        Partner with InteractUp to give your students practical communication confidence, peer-led problem solving, and campus immersion experiences inspired by our New Delhi edition.
+                                    </p>
+                                    <a href="#join" class="btn btn-primary path-cta" data-preselect-audience="College / Institution" data-preselect-interest="University Immersion Program">
+                                        Host InteractUp on Campus
+                                    </a>
+                                </div>
+                                <ul class="path-benefits">
+                                    <li>
+                                        <strong>University Immersion Program</strong>
+                                        <span>Co-host interactive student leadership and public-speaking sessions tailored for your campus.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Stage Anxiety Support at Scale</strong>
+                                        <span>Proven format that has already helped 300+ students speak with confidence.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Zero-Fee Student Access</strong>
+                                        <span>Ensure every learner can participate across 14+ active initiatives with no paywall barriers.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: Companies & Partners -->
+                        <div class="path-panel" role="tabpanel" id="panel-companies" aria-labelledby="tab-companies" hidden>
+                            <div class="path-panel-grid">
+                                <div>
+                                    <span class="path-badge">For Companies, Brands &amp; Potential Partners</span>
+                                    <h3>Collaborate with a 5,000+ strong national community of proactive youth leaders.</h3>
+                                    <p>
+                                        Align your brand with free youth skill-building, sponsor case challenges or Leader Talks, and connect directly with articulate, execution-oriented students across India.
+                                    </p>
+                                    <a href="#join" class="btn btn-primary path-cta" data-preselect-audience="Company / Partner" data-preselect-interest="Partnership / Collaboration">
+                                        Partner With InteractUp
+                                    </a>
+                                </div>
+                                <ul class="path-benefits">
+                                    <li>
+                                        <strong>Engaged Talent Community</strong>
+                                        <span>Reach 5,000+ active online members building leadership, speaking, and case-solving habits.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Co-Branded Leader Talks &amp; Workshops</strong>
+                                        <span>Host genuine knowledge sessions and real-world problem-solving sprints with youth participants.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Meaningful NGO Goodwill</strong>
+                                        <span>Support a 100% free national initiative focused on confidence, wellness, and employability.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Panel 4: Entrepreneurs -->
+                        <div class="path-panel" role="tabpanel" id="panel-entrepreneurs" aria-labelledby="tab-entrepreneurs" hidden>
+                            <div class="path-panel-grid">
+                                <div>
+                                    <span class="path-badge">For Communities, Event Participants &amp; Aspiring Entrepreneurs</span>
+                                    <h3>Test your MVP, meet aligned builders, and pitch in a high-trust circle.</h3>
+                                    <p>
+                                        Moving from idea to execution requires candid feedback and teammates who care. Use Startup Launchpad and Connect Circle to refine your pitch and find peers who build.
+                                    </p>
+                                    <a href="#join" class="btn btn-primary path-cta" data-preselect-audience="Community / Entrepreneur" data-preselect-interest="Startup Launchpad">
+                                        Explore Startup Launchpad
+                                    </a>
+                                </div>
+                                <ul class="path-benefits">
+                                    <li>
+                                        <strong>MVP Feedback &amp; Co-Founder Matching</strong>
+                                        <span>Get honest product critique and connect with builders inside Startup Launchpad.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Small Peer Circles (6&ndash;7 Members)</strong>
+                                        <span>Share frameworks and teach peers in Mind Nutrients without noisy crowd dynamics.</span>
+                                    </li>
+                                    <li>
+                                        <strong>City Meetups &amp; Wellness Mixers</strong>
+                                        <span>Build real offline trust through Connect Circle without transactional networking pressure.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- ABOUT -->
-        <section class="content-section" id="about">
-            <span class="eyebrow">WHO WE ARE</span>
-            <h2>
-                More than a community.<br>
-                <span>A movement of possibilities.</span>
-            </h2>
-            <p>
-                InteractUp brings together ambitious young people
-                to learn, lead, innovate and build meaningful connections.
-            </p>
-        </section>
+        <!-- 5. INITIATIVES GRID (Light) -->
+        <section class="section-light section-pad" id="initiatives">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">14+ Active Initiatives</span>
+                    <h2>Eight signature experiences. One cohesive ecosystem.</h2>
+                    <p class="section-lead">
+                        Click any initiative card to see how it works, who it is built for, and how to jump in directly.
+                    </p>
+                </div>
 
-        <!-- INITIATIVES -->
-        <section class="content-section" id="immersion">
-            <span class="eyebrow">EXPLORE AND EXPERIENCE</span>
-            <h2>Discover your next opportunity</h2>
+                <div class="initiatives-grid">
+                    <article class="initiative-card reveal">
+                        <span class="card-num">01 / Impromptu</span>
+                        <h3>30-Second Speaker Booth</h3>
+                        <p>Step up to a random prompt and speak for 30 focused seconds to train spontaneity and composure.</p>
+                        <button type="button" class="card-action-btn" data-initiative="speaker-booth">
+                            View Details <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
 
-            <div class="initiative-grid">
+                    <article class="initiative-card reveal">
+                        <span class="card-num">02 / Weekly Batches</span>
+                        <h3>Fluency Chapters</h3>
+                        <p>Structured weekly speaking batches designed to crush stage anxiety and build steady vocal confidence.</p>
+                        <button type="button" class="card-action-btn" data-initiative="fluency-chapters">
+                            View Details <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
 
-                <article class="initiative-card" id="speak">
-                    <span>01 / SPEAK</span>
-                    <h3>Speak Booth</h3>
-                    <p>Find your voice and build confidence through speaking challenges.</p>
-                    <a href="#speak">Explore ↗</a>
-                </article>
+                    <article class="initiative-card reveal">
+                        <span class="card-num">03 / Meetups &amp; Wellness</span>
+                        <h3>Connect Circle</h3>
+                        <p>Offline city meetups and wellness mixers centered on authentic conversations instead of card swapping.</p>
+                        <button type="button" class="card-action-btn" data-initiative="connect-circle">
+                            View Details <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
 
-                <article class="initiative-card" id="streak">
-                    <span>02 / GROW</span>
-                    <h3>Streak Arena</h3>
-                    <p>Build consistency, develop skills and celebrate your progress.</p>
-                    <a href="#streak">Explore ↗</a>
-                </article>
+                    <article class="initiative-card reveal">
+                        <span class="card-num">04 / Peer Learning</span>
+                        <h3>Mind Nutrients</h3>
+                        <p>Weekly peer-teaching circles of 6&ndash;7 members where everyone teaches a concept and learns together.</p>
+                        <button type="button" class="card-action-btn" data-initiative="mind-nutrients">
+                            View Details <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
 
-                <article class="initiative-card" id="community">
-                    <span>03 / CONNECT</span>
-                    <h3>Circle Matches</h3>
-                    <p>Meet like-minded people and grow your network.</p>
-                    <a href="#community">Explore ↗</a>
-                </article>
+                    <article class="initiative-card reveal">
+                        <span class="card-num">05 / Builders</span>
+                        <h3>Startup Launchpad</h3>
+                        <p>Hands-on MVP feedback sessions and co-founder matching for aspiring student and youth entrepreneurs.</p>
+                        <button type="button" class="card-action-btn" data-initiative="startup-launchpad">
+                            View Details <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
 
-                <article class="initiative-card" id="startup">
-                    <span>04 / INNOVATE</span>
-                    <h3>Startup Launch</h3>
-                    <p>Turn your ideas into something meaningful.</p>
-                    <a href="#startup">Explore ↗</a>
-                </article>
+                    <article class="initiative-card reveal">
+                        <span class="card-num">06 / Perspectives</span>
+                        <h3>Leader Talks</h3>
+                        <p>Candid interactive sessions featuring experienced practitioners sharing real lessons in leadership and craft.</p>
+                        <button type="button" class="card-action-btn" data-initiative="leader-talks">
+                            View Details <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
 
+                    <article class="initiative-card reveal">
+                        <span class="card-num">07 / Discourse</span>
+                        <h3>Debates &amp; Battles</h3>
+                        <p>High-energy structured debates and case battles sharpening persuasion, rebuttal, and clarity under pressure.</p>
+                        <button type="button" class="card-action-btn" data-initiative="debates-battles">
+                            View Details <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
+
+                    <article class="initiative-card reveal">
+                        <span class="card-num">08 / Practical Skills</span>
+                        <h3>Workshops &amp; Meetups</h3>
+                        <p>Skill-first community workshops, business casing labs, and University Immersion events like our New Delhi edition.</p>
+                        <button type="button" class="card-action-btn" data-initiative="workshops-meetups">
+                            View Details <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <!-- EVENT GALLERY -->
-        <section class="content-section" id="events">
-            <span class="eyebrow">OUR EXPERIENCES</span>
-            <h2>Moments that inspire</h2>
-            <p>Explore events, conversations and experiences from the InteractUp community.</p>
+        <!-- 6. INTERACTIVE ZONE (Dark Centrepiece) -->
+        <section class="section-dark section-pad" id="experiences">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">Interactive Zone</span>
+                    <h2>Don&rsquo;t just read about InteractUp &mdash; experience it right here.</h2>
+                    <p class="section-lead">
+                        Practice a 30-second impromptu round, find the right peer circle in 3 questions, and explore how the Certificate Streak System works.
+                    </p>
+                </div>
 
-            <div class="initiative-grid">
+                <!-- Interactive Part A: 30-Second Speaker Booth -->
+                <div class="interactive-panel booth-panel reveal" id="speaker-booth">
+                    <div class="panel-header-row">
+                        <div>
+                            <span class="panel-tag live-pill">01 / Live Practice Tool</span>
+                            <h3>30-Second Speaker Booth</h3>
+                            <p>Get a random prompt, speak for 30 seconds (with optional microphone speech capture), and review your practice diagnostic.</p>
+                        </div>
+                        <div class="booth-controls-top">
+                            <label class="mic-toggle">
+                                <input type="checkbox" id="booth-mic-toggle">
+                                <span>Enable Microphone (Web Audio + Speech)</span>
+                            </label>
+                        </div>
+                    </div>
 
-                <article class="initiative-card">
-                    <span>01 / LEADERSHIP</span>
-                    <h3>Leader Talks</h3>
-                    <p>Learn from inspiring voices and leadership experiences.</p>
-                </article>
+                    <div class="booth-grid">
+                        <div class="booth-stage">
+                            <div class="booth-topic-box" id="booth-topic-box">
+                                <span class="booth-topic-label">Your Impromptu Prompt</span>
+                                <p class="booth-topic-text" id="booth-topic-text">
+                                    Press &ldquo;Start Challenge&rdquo; to draw a random 30-second topic.
+                                </p>
+                            </div>
 
-                <article class="initiative-card">
-                    <span>02 / COMPETITION</span>
-                    <h3>Debates & Battles</h3>
-                    <p>Share ideas, challenge perspectives and express yourself.</p>
-                </article>
+                            <div class="booth-timer-row">
+                                <div class="booth-clock" aria-live="polite">
+                                    <svg class="booth-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                                        <circle class="booth-ring-track" cx="50" cy="50" r="44"></circle>
+                                        <circle class="booth-ring-progress" id="booth-ring-progress" cx="50" cy="50" r="44"></circle>
+                                    </svg>
+                                    <div class="booth-clock-inner">
+                                        <span id="booth-timer-value">30</span><small>s</small>
+                                    </div>
+                                </div>
+                                <div class="booth-wave-wrap">
+                                    <span class="booth-wave-label" id="booth-wave-label">Waveform: Simulated</span>
+                                    <div class="booth-waveform" id="booth-waveform" aria-hidden="true">
+                                        <span></span><span></span><span></span><span></span>
+                                        <span></span><span></span><span></span><span></span>
+                                        <span></span><span></span><span></span><span></span>
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
 
-                <article class="initiative-card">
-                    <span>03 / MEDIA</span>
-                    <h3>Reels & Clips</h3>
-                    <p>Discover highlights and memorable community moments.</p>
-                </article>
+                            <p class="booth-status-msg" id="booth-status-msg" role="status" aria-live="polite">
+                                Ready when you are. Microphone capture is optional &mdash; timer and practice diagnostic always work.
+                            </p>
 
-                <article class="initiative-card">
-                    <span>04 / LEARNING</span>
-                    <h3>Workshops & Meetups</h3>
-                    <p>Connect, collaborate and learn new skills.</p>
-                </article>
+                            <div class="booth-btn-row">
+                                <button type="button" class="btn btn-primary" id="booth-start-btn">Start Challenge <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
+                                <button type="button" class="btn btn-outline-light" id="booth-shuffle-btn">New Topic</button>
+                                <button type="button" class="btn btn-amber" id="booth-stop-btn" hidden>Finish Early</button>
+                            </div>
+                        </div>
 
+                        <div class="booth-diagnostic" id="booth-diagnostic">
+                            <div class="diagnostic-empty" id="booth-diagnostic-empty">
+                                <span class="diagnostic-badge">Practice Diagnostic</span>
+                                <h4>How the Speaker Booth works</h4>
+                                <ul>
+                                    <li>1. Click <strong>Start Challenge</strong> to reveal a fresh impromptu prompt.</li>
+                                    <li>2. Speak aloud for up to 30 seconds &mdash; pause only to breathe, not to edit yourself.</li>
+                                    <li>3. Optional mic capture drives the live Web Audio waveform and word-pace counter when permitted; otherwise it runs in simulated waveform mode.</li>
+                                    <li>4. Review your time spoken, pace feedback, and next step.</li>
+                                </ul>
+                            </div>
+
+                            <div class="diagnostic-result" id="booth-diagnostic-result" hidden>
+                                <span class="diagnostic-badge">Practice Diagnostic Summary</span>
+                                <div class="diagnostic-metrics">
+                                    <div class="diag-metric">
+                                        <span>Time Spoken</span>
+                                        <strong id="diag-time">0s / 30s</strong>
+                                        <div class="diag-bar-track"><div class="diag-bar-fill" id="diag-time-bar"></div></div>
+                                    </div>
+                                    <div class="diag-metric">
+                                        <span>Pace Estimate</span>
+                                        <strong id="diag-pace">Self-paced</strong>
+                                        <div class="diag-bar-track"><div class="diag-bar-fill" id="diag-pace-bar"></div></div>
+                                    </div>
+                                </div>
+                                <p class="diag-feedback" id="diag-feedback"></p>
+                                <p class="diag-transcript" id="diag-transcript" hidden></p>
+                                <div class="diag-actions">
+                                    <button type="button" class="btn btn-outline-light" id="booth-retry-btn">Try Another Topic</button>
+                                    <a href="#join" class="btn btn-primary" id="booth-fluency-cta" data-preselect-audience="Student / Young Professional" data-preselect-interest="Fluency Chapters">
+                                        Join Fluency Chapters <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Tool B: Rehearse Smarter — Speech Script Analyzer -->
+                <div class="interactive-panel analyzer-panel reveal" id="script-analyzer">
+                    <div class="panel-header-row panel-header-compact">
+                        <div>
+                            <span class="panel-tag">Speech Prep Tool</span>
+                            <h3>Rehearse Smarter &mdash; Speech Script Analyzer</h3>
+                            <p>Check word count, estimated speaking time, filler habits, and breath-length sentences before you take the stage.</p>
+                        </div>
+                        <div class="analyzer-live-meta">
+                            <span class="analyzer-word-pill" id="analyzer-live-words" aria-live="polite">0 words</span>
+                        </div>
+                    </div>
+
+                    <div class="analyzer-input-wrap">
+                        <label for="analyzer-input" class="sr-only">Paste your speech or talk script</label>
+                        <textarea
+                            id="analyzer-input"
+                            class="analyzer-textarea"
+                            rows="5"
+                            placeholder="Paste your speech or talk script&hellip;"
+                        ></textarea>
+                    </div>
+
+                    <div class="analyzer-controls">
+                        <div class="analyzer-pace-group">
+                            <label for="analyzer-wpm" class="analyzer-pace-label">Your pace (WPM):</label>
+                            <input
+                                type="number"
+                                id="analyzer-wpm"
+                                class="analyzer-wpm-input"
+                                value="130"
+                                min="60"
+                                max="260"
+                                step="5"
+                                inputmode="numeric"
+                            >
+                        </div>
+                        <div class="analyzer-btn-group">
+                            <button type="button" class="btn btn-primary" id="analyzer-run-btn">Analyze</button>
+                            <button type="button" class="btn btn-outline-light" id="analyzer-sample-btn">Try a sample speech</button>
+                            <button type="button" class="btn btn-outline-light" id="analyzer-clear-btn">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="analyzer-results" id="analyzer-results" aria-live="polite" hidden>
+                        <div class="analyzer-metrics-grid">
+                            <div class="analyzer-metric-card">
+                                <span>Words &amp; Sentences</span>
+                                <strong id="analyzer-counts-val">0 words &middot; 0 sentences</strong>
+                            </div>
+                            <div class="analyzer-metric-card">
+                                <span>Speaking Time (130 WPM)</span>
+                                <strong id="analyzer-time-natural">~0 sec</strong>
+                                <small id="analyzer-time-custom">At 130 WPM: ~0 sec</small>
+                            </div>
+                            <div class="analyzer-metric-card">
+                                <span>Filler Words Detected</span>
+                                <strong id="analyzer-fillers-total">0</strong>
+                                <small>um, uh, like, actually, basically, literally, you know, sentence-start &ldquo;so&rdquo;</small>
+                            </div>
+                        </div>
+
+                        <div class="analyzer-fillers-row">
+                            <span class="analyzer-sub-heading">Filler breakdown:</span>
+                            <div class="analyzer-filler-chips" id="analyzer-filler-chips"></div>
+                        </div>
+
+                        <div class="analyzer-breath-box" id="analyzer-breath-box">
+                            <strong id="analyzer-longest-summary">Longest sentence: 0 words</strong>
+                            <p id="analyzer-longest-quote" hidden></p>
+                        </div>
+
+                        <p class="analyzer-verdict" id="analyzer-verdict"></p>
+                    </div>
+
+                    <p class="tool-honesty-note">Client-side only &mdash; nothing is uploaded or stored.</p>
+                </div>
+
+                <!-- Interactive Part B & C: Quiz + Streak Ladder -->
+                <div class="interactive-split">
+                    <!-- B. Find Your Circle Quiz -->
+                    <div class="interactive-panel quiz-panel reveal" id="circle-quiz">
+                        <div class="confetti-burst" id="quiz-confetti" aria-hidden="true"></div>
+                        <div class="panel-header-compact">
+                            <span class="panel-tag">02 / 3-Question Matcher</span>
+                            <h3>Find Your Circle</h3>
+                            <p>Answer three quick questions to match with the InteractUp initiative built for your goals.</p>
+                        </div>
+
+                        <div class="quiz-progress" aria-label="Quiz progress">
+                            <div class="quiz-progress-meta">
+                                <span id="quiz-step-label">Question 1 of 3</span>
+                                <button type="button" class="text-link-btn" id="quiz-reset-btn">Reset</button>
+                            </div>
+                            <div class="quiz-bar">
+                                <div class="quiz-bar-fill" id="quiz-bar-fill" style="width: 33.33%;"></div>
+                            </div>
+                        </div>
+
+                        <div id="quiz-body">
+                            <h4 class="quiz-question" id="quiz-question">What is your main goal right now?</h4>
+                            <div class="quiz-options" id="quiz-options"></div>
+                            <div class="quiz-nav">
+                                <button type="button" class="btn btn-outline-light btn-sm" id="quiz-back-btn" hidden>&larr; Back</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-result" id="quiz-result" hidden>
+                            <span class="diagnostic-badge">Your Recommended Circle</span>
+                            <h4 id="quiz-result-title"></h4>
+                            <p id="quiz-result-desc"></p>
+                            <p class="quiz-result-meta" id="quiz-result-meta"></p>
+                            <div class="diag-actions">
+                                <a href="#join" class="btn btn-primary" id="quiz-join-cta">Join This Circle</a>
+                                <button type="button" class="btn btn-outline-light" id="quiz-retake-btn">Retake Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. Certificate Streak Ladder -->
+                    <div class="interactive-panel streak-panel reveal" id="streak-ladder">
+                        <div class="panel-header-compact">
+                            <span class="panel-tag">03 / Consistency System</span>
+                            <h3>Certificate Streak Ladder</h3>
+                            <p>Show up consistently across sessions to unlock milestone recognition and LinkedIn-verifiable certificate IDs. Select a level to inspect.</p>
+                        </div>
+
+                        <div class="streak-ladder-track" aria-hidden="true">
+                            <div class="streak-ladder-fill" id="streak-ladder-fill" style="width: 20%;"></div>
+                        </div>
+
+                        <div class="streak-levels" role="tablist" aria-label="Certificate Streak Levels">
+                            <button type="button" class="streak-step active" role="tab" aria-selected="true" data-level="1">
+                                <span class="streak-lvl-badge">Level 1</span>
+                                <strong>First Mic Step</strong>
+                                <span class="streak-req">1 session</span>
+                            </button>
+                            <button type="button" class="streak-step" role="tab" aria-selected="false" data-level="2">
+                                <span class="streak-lvl-badge">Level 2</span>
+                                <strong>Weekly Rhythm</strong>
+                                <span class="streak-req">3-week streak</span>
+                            </button>
+                            <button type="button" class="streak-step" role="tab" aria-selected="false" data-level="3">
+                                <span class="streak-lvl-badge">Level 3</span>
+                                <strong>Circle Contributor</strong>
+                                <span class="streak-req">6 sessions</span>
+                            </button>
+                            <button type="button" class="streak-step" role="tab" aria-selected="false" data-level="4">
+                                <span class="streak-lvl-badge">Level 4</span>
+                                <strong>Case &amp; Stage Builder</strong>
+                                <span class="streak-req">10 sessions</span>
+                            </button>
+                            <button type="button" class="streak-step" role="tab" aria-selected="false" data-level="5">
+                                <span class="streak-lvl-badge">Level 5</span>
+                                <strong>Verifiable Milestone</strong>
+                                <span class="streak-req">Consistent cohort</span>
+                            </button>
+                        </div>
+
+                        <div class="streak-detail-card" id="streak-detail-card" aria-live="polite">
+                            <div class="streak-detail-top">
+                                <span class="diagnostic-badge" id="streak-detail-badge">Level 1 &middot; Entry Milestone</span>
+                                <div class="cert-copy-wrap">
+                                    <code class="cert-id-preview" id="streak-cert-preview">Sample ID format: IU-CERT-L1-XXXX</code>
+                                    <button type="button" class="copy-id-btn" id="copy-cert-id-btn" aria-label="Copy sample certificate ID">Copy</button>
+                                </div>
+                            </div>
+                            <h4 id="streak-detail-title">First Mic Step</h4>
+                            <p id="streak-detail-desc">
+                                Complete your first 30-Second Speaker Booth or Fluency Chapter session to log your starting streak and overcome the hardest step: beginning.
+                            </p>
+                        </div>
+
+                        <!-- Compact Certificate Verifier under Certificate Streak Ladder -->
+                        <div class="cert-verifier-box" id="cert-verifier">
+                            <div class="verifier-head">
+                                <h4>Verify a Certificate</h4>
+                                <span class="verifier-format-hint">Format: <code>IU-CERT-L&lt;1-5&gt;-&lt;4 digits&gt;</code></span>
+                            </div>
+                            <form class="verifier-form" id="verifier-form" novalidate>
+                                <label for="verifier-input" class="sr-only">Certificate ID</label>
+                                <input
+                                    type="text"
+                                    id="verifier-input"
+                                    class="verifier-input"
+                                    placeholder="e.g. IU-CERT-L3-4821"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                >
+                                <button type="submit" class="btn btn-primary" id="verifier-btn">Verify</button>
+                            </form>
+                            <div class="verifier-result" id="verifier-result" aria-live="polite" hidden></div>
+                            <p class="verifier-honesty-note">Demo verifier &mdash; checks against a sample registry in this redesign.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. Mind Nutrients Flashcards -->
+                <div class="interactive-panel flashcards-panel reveal" id="flashcards">
+                    <div class="panel-header-row panel-header-compact">
+                        <div>
+                            <span class="panel-tag">04 / Mind Nutrients Deck</span>
+                            <h3>Mind Nutrients &mdash; Flashcards for Sharp Speakers</h3>
+                            <p>Flip through 12 original cards across Word Power, Speaking Tips, and Quick Drills.</p>
+                        </div>
+                        <div class="flashcard-meta-bar">
+                            <span class="flashcard-cat-chip chip-word" id="flashcard-category-chip">Word Power</span>
+                            <span class="flashcard-progress-text" id="flashcard-progress" aria-live="polite">Card 1 of 12</span>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-progress-track" aria-hidden="true">
+                        <div class="flashcard-progress-fill" id="flashcard-progress-fill" style="width: 8.33%;"></div>
+                    </div>
+
+                    <div class="flashcard-stage">
+                        <button type="button" class="flashcard-btn" id="flashcard-btn" aria-pressed="false" aria-label="Word Power flashcard, showing front: Articulate. Activate to flip to back.">
+                            <span class="flashcard-inner">
+                                <span class="flashcard-face flashcard-front">
+                                    <span class="flashcard-face-top">
+                                        <span class="flashcard-side-pill">Front &middot; Prompt</span>
+                                        <span class="flashcard-cat-chip chip-word" id="flashcard-front-cat">Word Power</span>
+                                    </span>
+                                    <span class="flashcard-face-center">
+                                        <span class="flashcard-main-text" id="flashcard-front-title">Articulate</span>
+                                        <span class="flashcard-sub-text" id="flashcard-front-sub">Vocabulary for crisp expression</span>
+                                    </span>
+                                    <span class="flashcard-hint">Click card or press Enter / Space to flip &rarr;</span>
+                                </span>
+                                <span class="flashcard-face flashcard-back">
+                                    <span class="flashcard-face-top">
+                                        <span class="flashcard-side-pill flashcard-side-pill-back">Back &middot; Takeaway</span>
+                                        <span class="flashcard-cat-chip chip-word" id="flashcard-back-cat">Word Power</span>
+                                    </span>
+                                    <span class="flashcard-face-center">
+                                        <span class="flashcard-back-heading" id="flashcard-back-main">Able to express thoughts clearly, smoothly, and persuasively in speech.</span>
+                                        <span class="flashcard-back-example" id="flashcard-back-extra">Example: An articulate 30-second opening helps your peer circle grasp the core idea immediately.</span>
+                                    </span>
+                                    <span class="flashcard-hint">Click card or press Enter / Space to flip back &#8634;</span>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="flashcard-controls" role="group" aria-label="Flashcard deck controls">
+                        <button type="button" class="btn btn-outline-light" id="flashcard-prev">&larr; Previous</button>
+                        <button type="button" class="btn btn-primary" id="flashcard-flip">Flip</button>
+                        <button type="button" class="btn btn-outline-light" id="flashcard-next">Next &rarr;</button>
+                        <button type="button" class="btn btn-outline-light flashcard-shuffle-btn" id="flashcard-shuffle">Shuffle</button>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- ANNOUNCEMENTS -->
-        <section class="content-section" id="announcements">
-            <span class="eyebrow">STAY UPDATED</span>
-            <h2>Latest Announcements</h2>
-            <p>Stay connected with the latest updates from InteractUp.</p>
+        <!-- 6B. 30-DAY CONFIDENCE CHALLENGE (Light Alt) -->
+        <section class="section-light-alt section-pad" id="challenge">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">30-Day Challenge</span>
+                    <h2>30-Day Confidence Challenge</h2>
+                    <p class="section-lead">
+                        Built on InteractUp&rsquo;s real work of helping 300+ students conquer stage anxiety &mdash; one tiny speaking task a day. Go at your own pace: every day is open in any order.
+                    </p>
+                </div>
 
-            <div class="initiative-grid">
+                <div class="challenge-status-card reveal" id="challenge-status-card">
+                    <div class="confetti-burst" id="challenge-confetti" aria-hidden="true"></div>
 
-                <article class="initiative-card">
-                    <span>01 / COMMUNITY</span>
-                    <h3>Community Updates</h3>
-                    <p>Discover what's happening across our community.</p>
-                </article>
+                    <div class="challenge-status-top">
+                        <div class="challenge-counts">
+                            <span class="challenge-count-pill" id="challenge-count-text" aria-live="polite">0 / 30 days</span>
+                            <span class="challenge-pct-pill" id="challenge-pct-text">0%</span>
+                            <span class="challenge-level-pill" id="challenge-level-badge">Level 1 &middot; First Mic Step</span>
+                        </div>
+                        <div class="challenge-reset-wrap">
+                            <button type="button" class="challenge-reset-link" id="challenge-reset-btn">Reset progress</button>
+                            <div class="challenge-reset-confirm" id="challenge-reset-confirm" hidden>
+                                <span>Reset all ticked days?</span>
+                                <button type="button" class="btn btn-primary btn-sm" id="challenge-reset-yes">Yes, reset</button>
+                                <button type="button" class="btn btn-outline-dark btn-sm" id="challenge-reset-no">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
 
-                <article class="initiative-card">
-                    <span>02 / OPPORTUNITIES</span>
-                    <h3>New Opportunities</h3>
-                    <p>Explore upcoming programs, events and initiatives.</p>
-                </article>
+                    <div class="challenge-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="challenge-progressbar" aria-label="30-Day Confidence Challenge progress">
+                        <div class="challenge-progress-fill" id="challenge-progress-fill" style="width: 0%;"></div>
+                    </div>
 
+                    <p class="challenge-milestone-banner" id="challenge-milestone-banner" aria-live="polite" hidden></p>
+
+                    <div class="challenge-complete-panel" id="challenge-complete-panel" hidden>
+                        <div>
+                            <h3>30 / 30 Days Completed!</h3>
+                            <p>You completed every stage micro-task and reached Level 5 (Verifiable Milestone Certificate) pace on this device.</p>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="challenge-copy-btn">Copy my achievement</button>
+                    </div>
+
+                    <p class="challenge-honesty-note">No backend &mdash; your ticked days save directly in <code>localStorage</code> on your own device.</p>
+                </div>
+
+                <div class="challenge-grid" id="challenge-grid"></div>
             </div>
         </section>
 
-        <!-- NATIONAL CORE COMMITTEE -->
-<section class="content-section" id="committee">
-    <span class="eyebrow">MEET OUR TEAM</span>
-    <h2>National Core Committee</h2>
-    <p>Meet the people working together to build the InteractUp community.</p>
+        <!-- 7. EVENTS & ANNOUNCEMENTS (Light) -->
+        <section class="section-light section-pad" id="announcements">
+            <div class="container">
+                <div class="section-head-split reveal">
+                    <div>
+                        <span class="section-kicker">Events &amp; Announcements</span>
+                        <h2>What&rsquo;s open across InteractUp.</h2>
+                        <p class="section-lead">Filter by category to find open speaking slots, peer circles, and campus opportunities.</p>
+                    </div>
 
-    <div class="initiative-grid">
-        <article class="initiative-card">
-            <span>01 / LEADERSHIP</span>
-            <h3>National Leadership</h3>
-            <p>Driving the vision and direction of InteractUp.</p>
-        </article>
+                    <div class="filter-group" role="group" aria-label="Filter announcements">
+                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-btn" data-filter="community" aria-pressed="false">Community</button>
+                        <button type="button" class="filter-btn" data-filter="opportunities" aria-pressed="false">Opportunities</button>
+                        <button type="button" class="filter-btn" data-filter="events" aria-pressed="false">Events</button>
+                    </div>
+                </div>
 
-        <article class="initiative-card">
-            <span>02 / MANAGEMENT</span>
-            <h3>Core Team</h3>
-            <p>Coordinating initiatives, events and community activities.</p>
-        </article>
-    </div>
-</section>
+                <div class="announcements-grid" id="announcements-grid">
+                    <article class="announcement-card reveal" data-category="community">
+                        <div class="announce-meta">
+                            <span class="announce-cat">Community</span>
+                            <span class="announce-status">Slots open now</span>
+                        </div>
+                        <h3>Fluency Chapter Weekly Batches</h3>
+                        <p>Join a supportive weekly batch to practice impromptu speaking, reduce stage anxiety, and build your Certificate Streak.</p>
+                        <a href="#join" class="card-link-cta" data-preselect-audience="Student / Young Professional" data-preselect-interest="Fluency Chapters">
+                            Reserve a free slot <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </article>
 
+                    <article class="announcement-card reveal" data-category="events">
+                        <div class="announce-meta">
+                            <span class="announce-cat">Events</span>
+                            <span class="announce-status">This month</span>
+                        </div>
+                        <h3>Connect Circle City Meetup &amp; Wellness Mixer</h3>
+                        <p>Meet fellow members face-to-face for honest conversations, peer support, and authentic networking with zero card-swapping pressure.</p>
+                        <a href="#join" class="card-link-cta" data-preselect-audience="Community / Entrepreneur" data-preselect-interest="Connect Circle">
+                            Express interest <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </article>
 
-<!-- MIND NUTRIENTS -->
-<section class="content-section" id="mind">
-    <span class="eyebrow">LEARN AND GROW</span>
-    <h2>Mind Nutrients</h2>
-    <p>Feed your curiosity with knowledge, ideas and inspiration.</p>
+                    <article class="announcement-card reveal" data-category="opportunities">
+                        <div class="announce-meta">
+                            <span class="announce-cat">Opportunities</span>
+                            <span class="announce-status">Open now</span>
+                        </div>
+                        <h3>Startup Launchpad &amp; Mind Nutrients Circles</h3>
+                        <p>Join a 6&ndash;7 person Mind Nutrients peer-teaching circle or bring an early-stage idea to Startup Launchpad for MVP feedback.</p>
+                        <a href="#join" class="card-link-cta" data-preselect-audience="Community / Entrepreneur" data-preselect-interest="Startup Launchpad">
+                            Apply to participate <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </article>
 
-    <div class="initiative-grid">
-        <article class="initiative-card">
-            <span>01 / KNOWLEDGE</span>
-            <h3>Knowledge Hub</h3>
-            <p>Explore ideas and resources to expand your knowledge.</p>
-        </article>
+                    <article class="announcement-card reveal" data-category="events">
+                        <div class="announce-meta">
+                            <span class="announce-cat">Events</span>
+                            <span class="announce-status">Ongoing milestone</span>
+                        </div>
+                        <h3>University Immersion Program &amp; 5,000+ Community Milestone</h3>
+                        <p>Celebrating 5,000+ active online members and 400+ solved business casing outlines alongside our New Delhi campus immersion format.</p>
+                        <a href="#join" class="card-link-cta" data-preselect-audience="College / Institution" data-preselect-interest="University Immersion Program">
+                            Invite to your college <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </article>
+                </div>
+                <div class="announcements-carousel-bar reveal">
+                    <div class="carousel-dots" id="announce-dots" role="tablist" aria-label="Announcement highlights"></div>
+                    <div class="carousel-arrows">
+                        <button type="button" class="carousel-arrow-btn" id="announce-prev" aria-label="Previous announcement">&larr;</button>
+                        <button type="button" class="carousel-arrow-btn" id="announce-next" aria-label="Next announcement">&rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <article class="initiative-card">
-            <span>02 / INSPIRATION</span>
-            <h3>Daily Inspiration</h3>
-            <p>Discover fresh perspectives and motivation to grow.</p>
-        </article>
-    </div>
-</section>
+        <!-- 8. ILLUSTRATED EVENT GALLERY (Light Alt) -->
+        <section class="section-light-alt section-pad" id="gallery">
+            <div class="container">
+                <div class="section-head-split reveal">
+                    <div>
+                        <span class="section-kicker">Event Gallery</span>
+                        <h2>Moments at InteractUp</h2>
+                        <p class="section-lead">An illustrated tour of what actually happens inside InteractUp sessions.</p>
+                    </div>
 
-        <!-- FOOTER -->
-        <footer class="footer" id="footer">
-            <div class="logo">InteractUp</div>
-            <p>Connect. Create. Grow. Make an impact.</p>
-            <p>© 2026 InteractUp. All rights reserved.</p>
-        </footer>
+                    <div class="filter-group gallery-filter-group" role="group" aria-label="Filter illustrated moments">
+                        <button type="button" class="filter-btn gallery-filter-btn active" data-gallery-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-btn gallery-filter-btn" data-gallery-filter="speaking" aria-pressed="false">Speaking</button>
+                        <button type="button" class="filter-btn gallery-filter-btn" data-gallery-filter="debates" aria-pressed="false">Debates</button>
+                        <button type="button" class="filter-btn gallery-filter-btn" data-gallery-filter="workshops" aria-pressed="false">Workshops</button>
+                        <button type="button" class="filter-btn gallery-filter-btn" data-gallery-filter="community" aria-pressed="false">Community</button>
+                    </div>
+                </div>
 
+                <div class="gallery-meta-row">
+                    <p class="gallery-count" id="gallery-count" aria-live="polite">Showing 8 of 8</p>
+                    <p class="gallery-note">Original CSS &amp; SVG scenes &mdash; click any tile to inspect what happens inside the room.</p>
+                </div>
+
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Tile 1: 30-Second Speaker Booth -->
+                    <button type="button" class="gallery-tile reveal" data-category="speaking" data-gallery-id="speaker-booth" aria-label="Inspect illustrated moment: 30-Second Speaker Booth (Speaking)">
+                        <span class="gallery-scene tile-scene-speaking" aria-hidden="true">
+                            <svg class="gallery-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="20" y="106" width="200" height="24" rx="8" fill="#0F172A" stroke="#FFF8E7" stroke-width="2.5"/>
+                                <path d="M52 106 L82 62 L158 62 L188 106 Z" fill="#7C3AED" fill-opacity="0.35"/>
+                                <rect x="108" y="34" width="24" height="42" rx="12" fill="#FFF8E7" stroke="#0F172A" stroke-width="3"/>
+                                <line x1="114" y1="48" x2="126" y2="48" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="114" y1="56" x2="126" y2="56" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M98 62 A22 22 0 0 0 142 62" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="120" y1="84" x2="120" y2="106" stroke="#FFF8E7" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M74 52 C66 60 66 72 74 80" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M166 52 C174 60 174 72 166 80" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+                                <rect x="168" y="18" width="52" height="26" rx="13" fill="#22D3EE" stroke="#0F172A" stroke-width="2.5"/>
+                                <text x="194" y="35" text-anchor="middle" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12">00:30</text>
+                            </svg>
+                        </span>
+                        <span class="gallery-tile-body">
+                            <span class="gallery-cat">Speaking</span>
+                            <span class="gallery-title">30-Second Speaker Booth</span>
+                            <span class="gallery-desc">Speak from where you stand on an impromptu prompt before a 30-second countdown.</span>
+                            <span class="gallery-cta">Inspect moment &rarr;</span>
+                        </span>
+                    </button>
+
+                    <!-- Tile 2: Debates & Battles -->
+                    <button type="button" class="gallery-tile reveal" data-category="debates" data-gallery-id="debates-battles" aria-label="Inspect illustrated moment: Debates and Battles (Debates)">
+                        <span class="gallery-scene tile-scene-debates" aria-hidden="true">
+                            <svg class="gallery-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="44,124 78,124 72,72 50,72" fill="#FFF8E7" stroke="#0F172A" stroke-width="3"/>
+                                <rect x="40" y="64" width="42" height="10" rx="4" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
+                                <circle cx="61" cy="46" r="11" fill="#7C3AED" stroke="#0F172A" stroke-width="2.5"/>
+                                <polygon points="162,124 196,124 190,72 168,72" fill="#FFF8E7" stroke="#0F172A" stroke-width="3"/>
+                                <rect x="158" y="64" width="42" height="10" rx="4" fill="#22D3EE" stroke="#0F172A" stroke-width="2.5"/>
+                                <circle cx="179" cy="46" r="11" fill="#E11D48" stroke="#0F172A" stroke-width="2.5"/>
+                                <rect x="92" y="28" width="56" height="28" rx="10" fill="#0F172A" stroke="#FFF8E7" stroke-width="2.5"/>
+                                <path d="M114 38 L126 38 L119 46 L127 46 L115 53 L118 45 L111 45 Z" fill="#F59E0B"/>
+                                <path d="M88 78 L152 78" stroke="#FFF8E7" stroke-width="2.5" stroke-dasharray="6 5"/>
+                            </svg>
+                        </span>
+                        <span class="gallery-tile-body">
+                            <span class="gallery-cat">Debates</span>
+                            <span class="gallery-title">Debates &amp; Battles</span>
+                            <span class="gallery-desc">Defend viewpoints, field rebuttals, and solve real-world business casing outlines.</span>
+                            <span class="gallery-cta">Inspect moment &rarr;</span>
+                        </span>
+                    </button>
+
+                    <!-- Tile 3: Fluency Chapters -->
+                    <button type="button" class="gallery-tile reveal" data-category="speaking" data-gallery-id="fluency-chapters" aria-label="Inspect illustrated moment: Fluency Chapters (Speaking)">
+                        <span class="gallery-scene tile-scene-fluency" aria-hidden="true">
+                            <svg class="gallery-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M92 36 H148 V64 C148 82 135 94 120 94 C105 94 92 82 92 64 V36 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="3"/>
+                                <path d="M92 46 H78 C78 62 84 68 92 68" stroke="#FFF8E7" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M148 46 H162 C162 62 156 68 148 68" stroke="#FFF8E7" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="120" y1="94" x2="120" y2="112" stroke="#FFF8E7" stroke-width="4"/>
+                                <rect x="96" y="112" width="48" height="14" rx="5" fill="#FFF8E7" stroke="#0F172A" stroke-width="2.5"/>
+                                <rect x="34" y="70" width="10" height="36" rx="5" fill="#22D3EE"/>
+                                <rect x="50" y="54" width="10" height="52" rx="5" fill="#A78BFA"/>
+                                <rect x="180" y="54" width="10" height="52" rx="5" fill="#A78BFA"/>
+                                <rect x="196" y="70" width="10" height="36" rx="5" fill="#22D3EE"/>
+                                <polygon points="120,46 124,55 134,56 127,63 129,73 120,68 111,73 113,63 106,56 116,55" fill="#0F172A"/>
+                            </svg>
+                        </span>
+                        <span class="gallery-tile-body">
+                            <span class="gallery-cat">Speaking</span>
+                            <span class="gallery-title">Fluency Chapters</span>
+                            <span class="gallery-desc">Supportive cohorts helping learners conquer stage anxiety and build steady fluency.</span>
+                            <span class="gallery-cta">Inspect moment &rarr;</span>
+                        </span>
+                    </button>
+
+                    <!-- Tile 4: Skill Workshops -->
+                    <button type="button" class="gallery-tile reveal" data-category="workshops" data-gallery-id="skill-workshops" aria-label="Inspect illustrated moment: Skill Workshops (Workshops)">
+                        <span class="gallery-scene tile-scene-workshops" aria-hidden="true">
+                            <svg class="gallery-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="90" y1="104" x2="72" y2="132" stroke="#FFF8E7" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="150" y1="104" x2="168" y2="132" stroke="#FFF8E7" stroke-width="4" stroke-linecap="round"/>
+                                <rect x="56" y="28" width="128" height="80" rx="10" fill="#FFF8E7" stroke="#0F172A" stroke-width="3"/>
+                                <rect x="68" y="40" width="44" height="24" rx="4" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+                                <rect x="122" y="40" width="50" height="24" rx="4" fill="#22D3EE" stroke="#0F172A" stroke-width="2"/>
+                                <line x1="68" y1="78" x2="164" y2="78" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="68" y1="90" x2="136" y2="90" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="gallery-tile-body">
+                            <span class="gallery-cat">Workshops</span>
+                            <span class="gallery-title">Skill Workshops</span>
+                            <span class="gallery-desc">Hands-on casing and communication labs built for practical classroom-to-stage skills.</span>
+                            <span class="gallery-cta">Inspect moment &rarr;</span>
+                        </span>
+                    </button>
+
+                    <!-- Tile 5: Connect Circle -->
+                    <button type="button" class="gallery-tile reveal" data-category="community" data-gallery-id="connect-circle" aria-label="Inspect illustrated moment: Connect Circle (Community)">
+                        <span class="gallery-scene tile-scene-community" aria-hidden="true">
+                            <svg class="gallery-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="120" cy="75" r="44" stroke="#FFF8E7" stroke-width="2.5" stroke-dasharray="6 5"/>
+                                <circle cx="120" cy="75" r="14" fill="#7C3AED" stroke="#FFF8E7" stroke-width="2.5"/>
+                                <circle cx="120" cy="31" r="11" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
+                                <circle cx="158" cy="53" r="11" fill="#22D3EE" stroke="#0F172A" stroke-width="2.5"/>
+                                <circle cx="158" cy="97" r="11" fill="#FFF8E7" stroke="#0F172A" stroke-width="2.5"/>
+                                <circle cx="120" cy="119" r="11" fill="#E11D48" stroke="#0F172A" stroke-width="2.5"/>
+                                <circle cx="82" cy="97" r="11" fill="#22D3EE" stroke="#0F172A" stroke-width="2.5"/>
+                                <circle cx="82" cy="53" r="11" fill="#A78BFA" stroke="#0F172A" stroke-width="2.5"/>
+                            </svg>
+                        </span>
+                        <span class="gallery-tile-body">
+                            <span class="gallery-cat">Community</span>
+                            <span class="gallery-title">Connect Circle</span>
+                            <span class="gallery-desc">Meetups and small circles built for honest peer conversations and genuine bonds.</span>
+                            <span class="gallery-cta">Inspect moment &rarr;</span>
+                        </span>
+                    </button>
+
+                    <!-- Tile 6: Mind Nutrients -->
+                    <button type="button" class="gallery-tile reveal" data-category="community" data-gallery-id="mind-nutrients" aria-label="Inspect illustrated moment: Mind Nutrients (Community)">
+                        <span class="gallery-scene tile-scene-nutrients" aria-hidden="true">
+                            <svg class="gallery-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="64" y="88" width="112" height="18" rx="4" fill="#7C3AED" stroke="#0F172A" stroke-width="2.5"/>
+                                <rect x="74" y="68" width="92" height="18" rx="4" fill="#22D3EE" stroke="#0F172A" stroke-width="2.5"/>
+                                <rect x="84" y="48" width="72" height="18" rx="4" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
+                                <circle cx="120" cy="28" r="12" fill="#FFF8E7" stroke="#0F172A" stroke-width="2.5"/>
+                                <line x1="120" y1="8" x2="120" y2="13" stroke="#FFF8E7" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="98" y1="18" x2="104" y2="22" stroke="#FFF8E7" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="142" y1="18" x2="136" y2="22" stroke="#FFF8E7" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="62" y="114" width="116" height="16" rx="8" fill="#0F172A" stroke="#FFF8E7" stroke-width="2"/>
+                                <text x="120" y="125" text-anchor="middle" fill="#FFF8E7" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="10">6-7 PEER CIRCLE</text>
+                            </svg>
+                        </span>
+                        <span class="gallery-tile-body">
+                            <span class="gallery-cat">Community</span>
+                            <span class="gallery-title">Mind Nutrients</span>
+                            <span class="gallery-desc">6&ndash;7 member peer-teaching circles where every participant learns by explaining clearly.</span>
+                            <span class="gallery-cta">Inspect moment &rarr;</span>
+                        </span>
+                    </button>
+
+                    <!-- Tile 7: Leader Talks -->
+                    <button type="button" class="gallery-tile reveal" data-category="workshops" data-gallery-id="leader-talks" aria-label="Inspect illustrated moment: Leader Talks (Workshops)">
+                        <span class="gallery-scene tile-scene-talks" aria-hidden="true">
+                            <svg class="gallery-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M52 122 C86 112 108 86 130 56" stroke="#22D3EE" stroke-width="3" stroke-dasharray="5 5"/>
+                                <g transform="translate(132 34) rotate(32)">
+                                    <path d="M16 0 C26 14 26 38 16 54 C6 38 6 14 16 0 Z" fill="#FFF8E7" stroke="#0F172A" stroke-width="2.5"/>
+                                    <circle cx="16" cy="24" r="5" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/>
+                                    <polygon points="8,40 0,52 11,48" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+                                    <polygon points="24,40 32,52 21,48" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+                                </g>
+                                <rect x="34" y="26" width="66" height="32" rx="8" fill="#7C3AED" stroke="#FFF8E7" stroke-width="2.5"/>
+                                <text x="67" y="46" text-anchor="middle" fill="#FFF8E7" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12">Q &amp; A</text>
+                            </svg>
+                        </span>
+                        <span class="gallery-tile-body">
+                            <span class="gallery-cat">Workshops</span>
+                            <span class="gallery-title">Leader Talks</span>
+                            <span class="gallery-desc">Unscripted practitioner conversations focused on leadership, habits, and career clarity.</span>
+                            <span class="gallery-cta">Inspect moment &rarr;</span>
+                        </span>
+                    </button>
+
+                    <!-- Tile 8: University Immersion Program, New Delhi -->
+                    <button type="button" class="gallery-tile reveal" data-category="community" data-gallery-id="university-immersion" aria-label="Inspect illustrated moment: University Immersion Program, New Delhi (Community)">
+                        <span class="gallery-scene tile-scene-campus" aria-hidden="true">
+                            <svg class="gallery-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="120,22 46,56 194,56" fill="#F59E0B" stroke="#0F172A" stroke-width="3"/>
+                                <rect x="54" y="56" width="132" height="58" fill="#FFF8E7" stroke="#0F172A" stroke-width="3"/>
+                                <rect x="68" y="64" width="12" height="50" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/>
+                                <rect x="96" y="64" width="12" height="50" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/>
+                                <rect x="132" y="64" width="12" height="50" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/>
+                                <rect x="160" y="64" width="12" height="50" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/>
+                                <rect x="44" y="114" width="152" height="14" rx="4" fill="#0F172A" stroke="#FFF8E7" stroke-width="2"/>
+                                <circle cx="120" cy="42" r="6" fill="#0F172A"/>
+                            </svg>
+                        </span>
+                        <span class="gallery-tile-body">
+                            <span class="gallery-cat">Community</span>
+                            <span class="gallery-title">University Immersion Program, New Delhi</span>
+                            <span class="gallery-desc">Campus immersion bringing interactive leadership workshops directly to student chapters.</span>
+                            <span class="gallery-cta">Inspect moment &rarr;</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. IMPACT SECTION (Dark with Animated Navy -> Blue -> Violet Gradient Sheen) -->
+        <section class="section-dark section-impact-sheen section-pad" id="impact">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">Community Impact</span>
+                    <h2>Measurable confidence, built one conversation at a time.</h2>
+                    <p class="section-lead">
+                        Every metric reflects students and young builders showing up consistently across free sessions.
+                    </p>
+                </div>
+
+                <div class="impact-counters reveal">
+                    <div class="impact-stat-box">
+                        <strong class="stat-number" data-count="5000" data-suffix="+">5,000+</strong>
+                        <span>Active Members Online</span>
+                    </div>
+                    <div class="impact-stat-box">
+                        <strong class="stat-number" data-count="400" data-suffix="+">400+</strong>
+                        <span>Business Casing Outlines Solved</span>
+                    </div>
+                    <div class="impact-stat-box">
+                        <strong class="stat-number" data-count="300" data-suffix="+">300+</strong>
+                        <span>Students Helped Conquer Stage Anxiety</span>
+                    </div>
+                    <div class="impact-stat-box">
+                        <strong class="stat-number" data-count="14" data-suffix="+">14+</strong>
+                        <span>Active Free Initiatives</span>
+                    </div>
+                </div>
+
+                <div class="stories-grid">
+                    <blockquote class="story-card reveal">
+                        <p>&ldquo;I used to avoid raising my hand in class. Three weeks inside Fluency Chapters and the 30-Second Speaker Booth gave me the steadiness to volunteer first.&rdquo;</p>
+                        <footer>&mdash; Fluency Chapter Member</footer>
+                    </blockquote>
+
+                    <blockquote class="story-card reveal">
+                        <p>&ldquo;Connect Circle feels completely different from typical student events. People actually listen without trying to collect contacts, and the wellness check-ins keep you grounded.&rdquo;</p>
+                        <footer>&mdash; Community Member, Delhi Chapter</footer>
+                    </blockquote>
+
+                    <blockquote class="story-card reveal">
+                        <p>&ldquo;Testing our rough MVP in Startup Launchpad and breaking down frameworks inside a 6-person Mind Nutrients circle helped us clarify our pitch faster than months of solo work.&rdquo;</p>
+                        <footer>&mdash; Startup Launchpad Participant</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. NATIONAL CORE COMMITTEE (Light) -->
+        <section class="section-light section-pad" id="committee">
+            <div class="container">
+                <div class="section-head-split reveal">
+                    <div>
+                        <span class="section-kicker">Governance &amp; Tenures</span>
+                        <h2>National Core Committee</h2>
+                        <p class="section-lead">
+                            InteractUp runs on a structured tenure system so each cohort of student leaders stewards the community and hands the baton forward.
+                        </p>
+                    </div>
+
+                    <div class="tenure-tabs" role="tablist" aria-label="Committee tenures">
+                        <button type="button" class="tenure-btn active" role="tab" aria-selected="true" data-tenure="2026-27">2026&ndash;27</button>
+                        <button type="button" class="tenure-btn" role="tab" aria-selected="false" data-tenure="2025-26">2025&ndash;26</button>
+                        <button type="button" class="tenure-btn" role="tab" aria-selected="false" data-tenure="founding">Founding</button>
+                    </div>
+                </div>
+
+                <p class="tenure-summary reveal" id="tenure-summary">
+                    <strong>2026&ndash;27 Tenure (Current Cycle):</strong> Scaling weekly Fluency Chapters, University Immersion outreach, and LinkedIn-verifiable Certificate Streaks across 5,000+ active members.
+                </p>
+
+                <div class="committee-grid">
+                    <article class="committee-card reveal">
+                        <span class="card-num">01 / Wing</span>
+                        <h3>Leadership</h3>
+                        <p id="role-leadership">Guides national strategy, NGO mission alignment, and inter-chapter mentorship across all 14+ initiatives.</p>
+                    </article>
+
+                    <article class="committee-card reveal">
+                        <span class="card-num">02 / Wing</span>
+                        <h3>Operations</h3>
+                        <p id="role-operations">Coordinates weekly Fluency batches, Mind Nutrients circles of 6&ndash;7, and Certificate Streak verification.</p>
+                    </article>
+
+                    <article class="committee-card reveal">
+                        <span class="card-num">03 / Wing</span>
+                        <h3>Events</h3>
+                        <p id="role-events">Curates Connect Circle city mixers, Debates &amp; Battles, Leader Talks, and University Immersion editions.</p>
+                    </article>
+
+                    <article class="committee-card reveal">
+                        <span class="card-num">04 / Wing</span>
+                        <h3>Media</h3>
+                        <p id="role-media">Documents member stories, Speaker Booth highlights, and community announcements to welcome new voices.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. FOR COLLEGES & PARTNERS CTA BAND (Dark) -->
+        <section class="section-dark partner-band" id="partners">
+            <div class="container partner-band-inner reveal">
+                <div class="partner-copy">
+                    <span class="section-kicker">For Colleges &amp; Partners</span>
+                    <h2>Partner with a 100% free youth movement that builds real capability.</h2>
+                    <p>
+                        Whether you represent a college seeking a University Immersion experience or a brand supporting youth communication, case-solving, and mental wellness &mdash; let&rsquo;s build high-trust programs together.
+                    </p>
+                    <ul class="partner-points">
+                        <li>Access an engaged 5,000+ national talent community</li>
+                        <li>Co-host workshops, case battles &amp; Leader Talks</li>
+                        <li>Support accessible NGO-led youth skill development</li>
+                    </ul>
+                </div>
+
+                <div class="partner-actions">
+                    <a href="#join" class="btn btn-primary btn-lg" data-preselect-audience="Company / Partner" data-preselect-interest="Partnership / Collaboration">
+                        Partner With Us <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="#join" class="btn btn-outline-light btn-lg" data-preselect-audience="College / Institution" data-preselect-interest="University Immersion Program">
+                        Campus Immersion Inquiry <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. FAQ ACCORDION (Light) -->
+        <section class="section-light section-pad" id="faq">
+            <div class="container faq-layout">
+                <div class="section-head reveal">
+                    <span class="section-kicker">Frequently Asked</span>
+                    <h2>Clear answers before you start.</h2>
+                    <p class="section-lead">Everything you need to know about joining, speaking, certificates, and partnerships.</p>
+                </div>
+
+                <div class="faq-list reveal">
+                    <div class="faq-item is-open">
+                        <h3>
+                            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-ans-1" id="faq-q-1">
+                                <span>Is InteractUp really 100% free?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-ans-1" role="region" aria-labelledby="faq-q-1">
+                            <p>Yes. InteractUp is a national-level NGO and community. Joining the community, participating in Fluency Chapters, trying the Speaker Booth, attending Mind Nutrients circles, and earning streak certificates are 100% free.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>
+                            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" id="faq-q-2">
+                                <span>Who can join InteractUp?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-ans-2" role="region" aria-labelledby="faq-q-2" hidden>
+                            <p>Students, young professionals, aspiring entrepreneurs, and community-minded learners across India can join. Colleges and companies can also collaborate with us through campus immersion and partner sessions.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>
+                            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" id="faq-q-3">
+                                <span>Do I need prior experience or public-speaking skill?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-ans-3" role="region" aria-labelledby="faq-q-3" hidden>
+                            <p>Not at all. Over 300 students have used InteractUp specifically to overcome stage anxiety. Our core motto is &ldquo;You don&rsquo;t have to be great to start, but you have to start to be great.&rdquo;</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>
+                            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" id="faq-q-4">
+                                <span>How do certificates and streaks work?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-ans-4" role="region" aria-labelledby="faq-q-4" hidden>
+                            <p>Instead of rewarding one-off attendance, our Certificate Streak System tracks consistent participation across sessions and initiatives, unlocking milestone certificates with LinkedIn-verifiable IDs.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>
+                            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-5" id="faq-q-5">
+                                <span>How can my college or company partner with InteractUp?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-ans-5" role="region" aria-labelledby="faq-q-5" hidden>
+                            <p>Use the Join / Partner form right below, select &ldquo;College / Institution&rdquo; or &ldquo;Company / Partner&rdquo;, and tell us whether you&rsquo;re interested in University Immersion, Leader Talks, or co-hosted workshops.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. JOIN / PARTNER FORM (Light Surface) -->
+        <section class="section-light-alt section-pad" id="join">
+            <div class="container join-layout">
+                <div class="join-intro reveal">
+                    <span class="section-kicker">Start Today</span>
+                    <h2>Join InteractUp or Partner With Us.</h2>
+                    <p class="section-lead">
+                        Fill out your details to connect with the right circle, reserve a Fluency Chapter slot, or start a campus or brand partnership. After submitting, you can continue directly on WhatsApp with your details pre-filled.
+                    </p>
+                    <div class="join-highlights">
+                        <div>
+                            <strong>100% Free Access</strong>
+                            <span>Zero membership fee across all 14+ initiatives</span>
+                        </div>
+                        <div>
+                            <strong>Four Pathways</strong>
+                            <span>Students, Colleges, Companies &amp; Entrepreneurs welcome</span>
+                        </div>
+                        <div>
+                            <strong>Instant WhatsApp Handoff</strong>
+                            <span>Pre-filled introduction ready as soon as you submit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="join-card reveal">
+                    <form id="join-form" novalidate>
+                        <div class="form-row">
+                            <label for="join-name">Full Name <span aria-hidden="true">*</span></label>
+                            <input type="text" id="join-name" name="name" autocomplete="name" placeholder="Enter your full name" required>
+                            <span class="field-error" id="error-name" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="join-contact">Email or Phone Number <span aria-hidden="true">*</span></label>
+                            <input type="text" id="join-contact" name="contact" placeholder="e.g. you@example.com or your 10-digit phone" required>
+                            <span class="field-error" id="error-contact" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-two-col">
+                            <div class="form-row">
+                                <label for="join-audience">I am joining as <span aria-hidden="true">*</span></label>
+                                <select id="join-audience" name="audience" required>
+                                    <option value="">Select audience</option>
+                                    <option value="Student / Young Professional">Student / Young Professional</option>
+                                    <option value="College / Institution">College / Institution</option>
+                                    <option value="Company / Partner">Company / Partner</option>
+                                    <option value="Community / Entrepreneur">Community / Entrepreneur</option>
+                                </select>
+                                <span class="field-error" id="error-audience" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="join-interest">Primary Interest <span aria-hidden="true">*</span></label>
+                                <select id="join-interest" name="interest" required>
+                                    <option value="">Select initiative or path</option>
+                                    <option value="30-Second Speaker Booth">30-Second Speaker Booth</option>
+                                    <option value="Fluency Chapters">Fluency Chapters</option>
+                                    <option value="Connect Circle">Connect Circle</option>
+                                    <option value="Mind Nutrients">Mind Nutrients</option>
+                                    <option value="Startup Launchpad">Startup Launchpad</option>
+                                    <option value="Leader Talks">Leader Talks</option>
+                                    <option value="Debates & Battles">Debates &amp; Battles</option>
+                                    <option value="Workshops & Meetups">Workshops &amp; Meetups</option>
+                                    <option value="University Immersion Program">University Immersion Program</option>
+                                    <option value="Partnership / Collaboration">Partnership / Collaboration</option>
+                                </select>
+                                <span class="field-error" id="error-interest" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="join-message">What brings you to InteractUp? <span aria-hidden="true">*</span></label>
+                            <textarea id="join-message" name="message" rows="4" placeholder="Share your goal, city, or partnership idea (min. 10 characters)" required></textarea>
+                            <span class="field-error" id="error-message" aria-live="polite"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg form-submit-btn">Submit &amp; Prepare WhatsApp Intro</button>
+                    </form>
+
+                    <!-- Form Success State -->
+                    <div class="join-success" id="join-success" hidden aria-live="polite">
+                        <div class="success-tick-wrap" aria-hidden="true">
+                            <svg class="success-tick-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+                                <circle class="success-tick-circle" cx="26" cy="26" r="23" stroke="#16A34A" stroke-width="3"/>
+                                <path class="success-tick-path" d="M16 26.5L23 33.5L36.5 19" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="diagnostic-badge">Submission Ready</span>
+                        <h3>You&rsquo;re ready to connect with InteractUp.</h3>
+                        <p id="join-success-summary"></p>
+                        <div class="join-success-actions">
+                            <a href="#join" class="btn btn-primary btn-lg" id="whatsapp-continue-btn">
+                                Continue on WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                            <button type="button" class="btn btn-outline-dark" id="join-reset-btn">
+                                Edit or Submit Another
+                            </button>
+                        </div>
+                        <p class="whatsapp-note" id="whatsapp-note"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
-</div>
 
-<script src="script.js"></script>
+    <!-- 13. COMPLETE FOOTER -->
+    <footer class="site-footer" id="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand-col">
+                <a href="#home" class="brand">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+                            <rect width="64" height="64" rx="16" fill="#1E293B" stroke="#7C3AED" stroke-width="2.5"/>
+                            <circle cx="22" cy="21" r="6" fill="#F59E0B"/>
+                            <rect x="17" y="31" width="10" height="17" rx="3" fill="#7C3AED"/>
+                            <path d="M33 17h10v19c0 4.2 2.8 7 7 7v8c-9.4 0-17-7.6-17-17V17z" fill="#FFF8E7"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">InteractUp</span>
+                </a>
+                <p class="footer-about">
+                    A 100% free national-level NGO and student leadership community empowering 5,000+ members through public speaking, peer learning, wellness, and startup collaboration.
+                </p>
+                <p class="footer-tagline">&ldquo;You don&rsquo;t have to be great to start, but you have to start to be great.&rdquo;</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Who We Are</a></li>
+                    <li><a href="#paths">Choose Your Path</a></li>
+                    <li><a href="#experiences">Interactive Zone</a></li>
+                    <li><a href="#impact">Impact</a></li>
+                    <li><a href="#committee">National Core Committee</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Initiatives</h4>
+                <ul>
+                    <li><button type="button" class="footer-modal-link" data-initiative="speaker-booth">30-Second Speaker Booth</button></li>
+                    <li><button type="button" class="footer-modal-link" data-initiative="fluency-chapters">Fluency Chapters</button></li>
+                    <li><button type="button" class="footer-modal-link" data-initiative="connect-circle">Connect Circle</button></li>
+                    <li><button type="button" class="footer-modal-link" data-initiative="mind-nutrients">Mind Nutrients</button></li>
+                    <li><button type="button" class="footer-modal-link" data-initiative="startup-launchpad">Startup Launchpad</button></li>
+                    <li><button type="button" class="footer-modal-link" data-initiative="leader-talks">Leader Talks</button></li>
+                    <li><button type="button" class="footer-modal-link" data-initiative="debates-battles">Debates &amp; Battles</button></li>
+                    <li><button type="button" class="footer-modal-link" data-initiative="workshops-meetups">Workshops &amp; Meetups</button></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul class="footer-contact-list">
+                    <li><span>Community WhatsApp:</span> <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer">+91 83838 48516</a></li>
+                    <li><span>Website:</span> <a href="https://www.interactup.in" target="_blank" rel="noopener noreferrer">www.interactup.in</a></li>
+                    <li><span>Campus Edition:</span> University Immersion (New Delhi)</li>
+                </ul>
+                <a href="#join" class="btn btn-primary btn-sm footer-join-btn">Join or Partner</a>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>Made for InteractUp Nexus Hackathon &mdash; Round 1</p>
+            <div class="btt-wrap">
+                <svg class="btt-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle class="btt-ring-track" cx="24" cy="24" r="20"></circle>
+                    <circle class="btt-ring-progress" id="btt-ring-progress" cx="24" cy="24" r="20"></circle>
+                </svg>
+                <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+                    Top <span aria-hidden="true">&uarr;</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Up Toast Notification -->
+    <div class="toast-notification" id="toast-notification" role="status" aria-live="polite" hidden>
+        Copied to clipboard!
+    </div>
+
+    <!-- Initiative Details Modal -->
+    <div class="modal-backdrop" id="initiative-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-dialog" role="document">
+            <div class="modal-header">
+                <span class="card-num" id="modal-kicker">Initiative</span>
+                <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+            </div>
+            <h3 id="modal-title"></h3>
+            <div class="modal-body" id="modal-initiative-body">
+                <div class="modal-block">
+                    <h4>What it is</h4>
+                    <p id="modal-what"></p>
+                </div>
+                <div class="modal-block">
+                    <h4>Who it is for</h4>
+                    <p id="modal-who"></p>
+                </div>
+                <div class="modal-block">
+                    <h4>How to join</h4>
+                    <p id="modal-how"></p>
+                </div>
+            </div>
+            <div class="modal-lightbox-body" id="modal-lightbox-body" hidden>
+                <div class="modal-lightbox-scene" id="modal-illustration" aria-hidden="true"></div>
+                <p class="modal-lightbox-lead" id="modal-lightbox-lead"></p>
+                <div class="modal-block">
+                    <h4>What happens here</h4>
+                    <ul class="modal-bullets" id="modal-bullets"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark" id="modal-secondary-close">Close</button>
+                <a href="#join" class="btn btn-primary" id="modal-join-btn">Join This Initiative</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Screen Demo Member Portal Overlay (Login + Dashboard) -->
+    <section
+        class="member-portal"
+        id="member-portal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="portal-heading"
+        hidden
+    >
+        <!-- A. LOGIN SCREEN VIEW -->
+        <div class="portal-login-view" id="portal-login-view">
+            <aside class="portal-brand-panel">
+                <div class="portal-doodles" aria-hidden="true">
+                    <!-- Star -->
+                    <svg class="portal-doodle pd-star" width="38" height="38" viewBox="0 0 48 48" fill="none">
+                        <path d="M24 3L29.5 17.5L45 19L33 29L36.5 44L24 35.5L11.5 44L15 29L3 19L18.5 17.5L24 3Z" fill="#F59E0B" stroke="#FFF8E7" stroke-width="2.5" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- Microphone -->
+                    <svg class="portal-doodle pd-mic" width="36" height="36" viewBox="0 0 48 48" fill="none">
+                        <rect x="17" y="6" width="14" height="22" rx="7" fill="#7C3AED" stroke="#FFF8E7" stroke-width="2.5"/>
+                        <path d="M11 23a13 13 0 0 0 26 0" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="24" y1="36" x2="24" y2="43" stroke="#FFF8E7" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="17" y1="43" x2="31" y2="43" stroke="#FFF8E7" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <!-- Speech Bubble -->
+                    <svg class="portal-doodle pd-bubble" width="42" height="38" viewBox="0 0 48 44" fill="none">
+                        <path d="M8 8h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H19l-8 7v-7H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="17" cy="21" r="2.2" fill="#FFF8E7"/>
+                        <circle cx="24" cy="21" r="2.2" fill="#FFF8E7"/>
+                        <circle cx="31" cy="21" r="2.2" fill="#FFF8E7"/>
+                    </svg>
+                    <!-- Dashed Loop -->
+                    <svg class="portal-doodle pd-oval" width="62" height="34" viewBox="0 0 72 40" fill="none">
+                        <ellipse cx="36" cy="20" rx="30" ry="13" transform="rotate(-8 36 20)" stroke="#A78BFA" stroke-width="3" stroke-dasharray="6 5"/>
+                    </svg>
+                </div>
+
+                <div class="portal-brand-top">
+                    <button type="button" class="portal-back-link" id="portal-back-btn">
+                        <span aria-hidden="true">&larr;</span> Back to Website
+                    </button>
+                </div>
+
+                <div class="portal-brand-center">
+                    <div class="portal-brand-logo">
+                        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <rect width="64" height="64" rx="16" fill="#1E293B" stroke="#C4B5FD" stroke-width="2.5"/>
+                            <circle cx="22" cy="21" r="6" fill="#F59E0B"/>
+                            <rect x="17" y="31" width="10" height="17" rx="3" fill="#7C3AED"/>
+                            <path d="M33 17h10v19c0 4.2 2.8 7 7 7v8c-9.4 0-17-7.6-17-17V17z" fill="#FFF8E7"/>
+                        </svg>
+                        <span>InteractUp</span>
+                    </div>
+
+                    <p class="portal-tagline">
+                        YOU DON&rsquo;T HAVE TO BE GREAT TO <span class="hl-violet">START,</span> BUT YOU HAVE TO <span class="hl-amber">START</span> TO BE <span class="hl-amber">GREAT.</span>
+                    </p>
+
+                    <p class="portal-brand-sub">
+                        Member portal for India&rsquo;s student speaking &amp; leadership community.
+                    </p>
+
+                    <div class="portal-brand-stats" aria-label="Community highlights">
+                        <div>
+                            <strong>5,000+</strong>
+                            <span>Members</span>
+                        </div>
+                        <div>
+                            <strong>14+</strong>
+                            <span>Initiatives</span>
+                        </div>
+                        <div>
+                            <strong>100%</strong>
+                            <span>Free</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="portal-form-panel">
+                <div class="portal-form-card">
+                    <div class="portal-card-top">
+                        <span class="demo-pill">Front-End Demo</span>
+                        <button type="button" class="theme-toggle-btn portal-theme-btn" id="portal-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+                            <svg class="theme-icon theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                            <svg class="theme-icon theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                            <span class="theme-toggle-label">Dark</span>
+                        </button>
+                    </div>
+
+                    <h1 id="portal-heading">Member Login</h1>
+                    <p class="portal-form-sub">Sign in with the demo credentials below to preview the member portal.</p>
+
+                    <div class="portal-alert-error" id="login-form-error" role="alert" hidden></div>
+
+                    <form id="portal-login-form" novalidate>
+                        <div class="form-row">
+                            <label for="login-email">Email Address <span aria-hidden="true">*</span></label>
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                autocomplete="email"
+                                placeholder="demo@interactup.in"
+                                required
+                            >
+                            <span class="field-error" id="login-email-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="login-passcode">Passcode <span aria-hidden="true">*</span></label>
+                            <div class="passcode-wrap">
+                                <input
+                                    type="password"
+                                    id="login-passcode"
+                                    name="passcode"
+                                    autocomplete="off"
+                                    placeholder="Enter demo passcode"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="passcode-eye-btn"
+                                    id="toggle-passcode-btn"
+                                    aria-label="Show passcode"
+                                    aria-pressed="false"
+                                >
+                                    <svg class="eye-open-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                    <svg class="eye-closed-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                                        <line x1="2" x2="22" y1="2" y2="22"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <span class="field-error" id="login-passcode-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="login-role">Preview Role</label>
+                            <select id="login-role" name="role">
+                                <option value="Community Member">Community Member</option>
+                                <option value="Core Committee">Core Committee</option>
+                                <option value="College Partner">College Partner</option>
+                            </select>
+                            <span class="role-helper">Role only changes the dashboard greeting in this front-end demo.</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg form-submit-btn" id="login-submit-btn">
+                            Sign In to Demo Portal <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </button>
+                    </form>
+
+                    <div class="demo-credentials-box">
+                        <strong>Demo Access</strong>
+                        <p>
+                            Email: <code>demo@interactup.in</code> &middot; Passcode: <code>demo1234</code><br>
+                            Front-end demo, no real account is accessed.
+                        </p>
+                    </div>
+
+                    <p class="portal-join-row">
+                        New here?
+                        <button type="button" class="portal-join-link" id="portal-join-link">
+                            Join the Community &rarr;
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- B. DEMO MEMBER DASHBOARD VIEW -->
+        <div class="portal-dashboard-view" id="portal-dashboard-view" hidden>
+            <div class="container dash-container">
+                <div class="dash-topbar">
+                    <button type="button" class="portal-back-link portal-back-surface" id="dash-back-btn">
+                        <span aria-hidden="true">&larr;</span> Back to Website
+                    </button>
+
+                    <div class="dash-topbar-actions">
+                        <span class="demo-pill">DEMO</span>
+                        <button type="button" class="theme-toggle-btn portal-theme-btn" id="dash-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+                            <svg class="theme-icon theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                            <svg class="theme-icon theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                            <span class="theme-toggle-label">Dark</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-dark btn-sm" id="portal-logout-btn">Logout</button>
+                    </div>
+                </div>
+
+                <header class="dash-header-card">
+                    <div class="dash-identity">
+                        <div class="dash-avatar" aria-hidden="true">DM</div>
+                        <div>
+                            <div class="dash-title-row">
+                                <h2 id="dash-member-name">Demo Member</h2>
+                                <span class="dash-role-chip" id="dash-role-pill">Community Member</span>
+                                <span class="dash-tenure-chip">Tenure: 2026&ndash;27</span>
+                            </div>
+                            <p class="dash-greeting" id="dash-greeting">
+                                Welcome back, Demo Member &mdash; previewing the Community Member view (sample demo data).
+                            </p>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="dash-stats-grid" aria-label="Demo member summary statistics">
+                    <article class="dash-stat-card">
+                        <span>Appreciation Points</span>
+                        <strong>120</strong>
+                        <small>Sample cohort points</small>
+                    </article>
+                    <article class="dash-stat-card">
+                        <span>Streak Level</span>
+                        <strong>Level 3 (Silver)</strong>
+                        <small>6 active sessions</small>
+                    </article>
+                    <article class="dash-stat-card">
+                        <span>Tasks Claimed</span>
+                        <strong>2</strong>
+                        <small>Community practice tasks</small>
+                    </article>
+                    <article class="dash-stat-card">
+                        <span>Certificates</span>
+                        <strong>1</strong>
+                        <small>Sample ID: <code>IU-CERT-L3-4821</code></small>
+                    </article>
+                </div>
+
+                <div class="dash-panels-grid">
+                    <section class="dash-panel" aria-labelledby="dash-tasks-heading">
+                        <div class="dash-panel-head">
+                            <h3 id="dash-tasks-heading">My Claimed Tasks</h3>
+                            <span class="demo-pill-sm">Demo Data</span>
+                        </div>
+                        <ul class="dash-list">
+                            <li class="dash-list-item">
+                                <div>
+                                    <strong>Prepare 30-Second Speaker Booth Prompt Set</strong>
+                                    <span>Fluency Chapters &middot; Weekly practice slot</span>
+                                </div>
+                                <span class="status-chip status-progress">In Progress</span>
+                            </li>
+                            <li class="dash-list-item">
+                                <div>
+                                    <strong>Submit Business Casing Outline #401</strong>
+                                    <span>Debates &amp; Battles &middot; Peer review</span>
+                                </div>
+                                <span class="status-chip status-done">Completed</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="dash-panel" aria-labelledby="dash-rec-heading">
+                        <div class="dash-panel-head">
+                            <h3 id="dash-rec-heading">Recognition Log</h3>
+                            <span class="demo-pill-sm">Demo Data</span>
+                        </div>
+                        <ul class="dash-list">
+                            <li class="dash-list-item">
+                                <div>
+                                    <strong>Constructive Peer Feedback &amp; Impromptu Lead</strong>
+                                    <span>From Fluency Chapter Coordinator (Sample Entry)</span>
+                                </div>
+                                <span class="status-chip status-pts">+60 pts</span>
+                            </li>
+                            <li class="dash-list-item">
+                                <div>
+                                    <strong>Mind Nutrients Peer-Teaching Circle Session</strong>
+                                    <span>From Circle Peer Group (Sample Entry)</span>
+                                </div>
+                                <span class="status-chip status-pts">+60 pts</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="dash-panel dash-streak-panel" aria-labelledby="dash-streak-heading">
+                        <div class="dash-panel-head">
+                            <h3 id="dash-streak-heading">My Streak Ladder</h3>
+                            <span class="status-chip status-amber">Current: Level 3</span>
+                        </div>
+                        <div class="dash-ladder-track" aria-hidden="true">
+                            <div class="dash-ladder-fill" style="width: 60%;"></div>
+                        </div>
+                        <ol class="dash-ladder-list">
+                            <li class="dash-ladder-step is-completed">
+                                <span class="dash-step-lvl">Level 1</span>
+                                <span>First Mic Step</span>
+                                <span class="dash-step-state">Unlocked</span>
+                            </li>
+                            <li class="dash-ladder-step is-completed">
+                                <span class="dash-step-lvl">Level 2</span>
+                                <span>Weekly Rhythm</span>
+                                <span class="dash-step-state">Unlocked</span>
+                            </li>
+                            <li class="dash-ladder-step is-current">
+                                <span class="dash-step-lvl">Level 3</span>
+                                <span>Circle Contributor (Silver)</span>
+                                <span class="dash-step-state">Current</span>
+                            </li>
+                            <li class="dash-ladder-step">
+                                <span class="dash-step-lvl">Level 4</span>
+                                <span>Case &amp; Stage Builder</span>
+                                <span class="dash-step-state">4 sessions away</span>
+                            </li>
+                            <li class="dash-ladder-step">
+                                <span class="dash-step-lvl">Level 5</span>
+                                <span>Verifiable Milestone</span>
+                                <span class="dash-step-state">Cohort goal</span>
+                            </li>
+                        </ol>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
 </body>
 </html>

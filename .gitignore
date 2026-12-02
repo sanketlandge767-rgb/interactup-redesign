@@ -1,0 +1,17 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Local tooling
+node_modules/
+.vercel/
+.agent/
+*.log
+# Test / verification screenshots
+screenshots/
+*-before.png
+*-after.png
+# Secrets
+.env
+.env.*
