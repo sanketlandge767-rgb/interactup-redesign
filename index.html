@@ -28,6 +28,9 @@
         try {
             var savedTheme = localStorage.getItem("interactup-theme");
             document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+            if (localStorage.getItem("interactup-announce-bar-dismissed") === "1") {
+                document.documentElement.setAttribute("data-announce-dismissed", "true");
+            }
         } catch (e) {
             document.documentElement.setAttribute("data-theme", "light");
         }
@@ -61,6 +64,18 @@
         <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
     </div>
 
+    <!-- Sticky Announcement Bar Above Header -->
+    <div class="announce-bar" id="announcement-bar" role="region" aria-label="Latest community announcement">
+        <div class="container announce-bar-inner">
+            <div class="announce-bar-copy">
+                <span class="announce-bar-badge">New</span>
+                <p class="announce-bar-text" id="announce-bar-text">Fluency Chapter Weekly Batches are open &mdash; reserve a free slot.</p>
+                <a href="#announcements" class="announce-bar-view" id="announce-bar-view">View <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <button type="button" class="announce-bar-close" id="announce-bar-close" aria-label="Dismiss announcement bar">&times;</button>
+        </div>
+    </div>
+
     <!-- Sticky Glass Navbar -->
     <header class="site-header" id="site-header">
         <div class="container nav-inner">
@@ -89,6 +104,31 @@
             </nav>
 
             <div class="nav-actions">
+                <div class="notif-wrapper" id="notif-wrapper">
+                    <button
+                        type="button"
+                        class="notif-bell-btn"
+                        id="notif-bell-btn"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="notif-dropdown"
+                        aria-label="Notifications (4 unread)"
+                    >
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                        <span class="notif-badge" id="notif-badge">4</span>
+                    </button>
+                    <div class="notif-dropdown" id="notif-dropdown" role="region" aria-label="Community announcements" hidden>
+                        <div class="notif-dropdown-head">
+                            <strong>Notifications</strong>
+                            <button type="button" class="notif-mark-read-btn" id="notif-mark-read">Mark all read</button>
+                        </div>
+                        <ul class="notif-list" id="notif-list"></ul>
+                        <p class="notif-dropdown-foot">Synced with Events &amp; Announcements &middot; Read state saved in localStorage.</p>
+                    </div>
+                </div>
                 <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
                     <svg class="theme-icon theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
@@ -547,10 +587,22 @@
                     <span class="section-kicker">Interactive Zone</span>
                     <h2>Don&rsquo;t just read about InteractUp &mdash; experience it right here.</h2>
                     <p class="section-lead">
-                        Practice a 30-second impromptu round, find the right peer circle in 3 questions, and explore how the Certificate Streak System works.
+                        Switch between all five interactive tools below &mdash; your timer, script draft, quiz progress, and card position stay intact while browsing tabs.
                     </p>
                 </div>
 
+                <!-- Interactive Zone Tab Bar (Single Visible Tool at a Time) -->
+                <div class="exp-tablist" role="tablist" aria-label="Interactive experience tools">
+                    <span class="exp-tab-indicator" id="exp-tab-indicator" aria-hidden="true"></span>
+                    <button type="button" class="exp-tab active" role="tab" id="exp-tab-booth" aria-selected="true" aria-controls="exp-panel-booth" data-exp-tab="booth">Speak Booth</button>
+                    <button type="button" class="exp-tab" role="tab" id="exp-tab-analyzer" aria-selected="false" aria-controls="exp-panel-analyzer" data-exp-tab="analyzer">Script Analyzer</button>
+                    <button type="button" class="exp-tab" role="tab" id="exp-tab-quiz" aria-selected="false" aria-controls="exp-panel-quiz" data-exp-tab="quiz">Find Your Circle</button>
+                    <button type="button" class="exp-tab" role="tab" id="exp-tab-streak" aria-selected="false" aria-controls="exp-panel-streak" data-exp-tab="streak">Streak &amp; Verify</button>
+                    <button type="button" class="exp-tab" role="tab" id="exp-tab-flashcards" aria-selected="false" aria-controls="exp-panel-flashcards" data-exp-tab="flashcards">Flashcards</button>
+                </div>
+
+                <div class="exp-panels">
+                    <div class="exp-tabpanel active" role="tabpanel" id="exp-panel-booth" aria-labelledby="exp-tab-booth">
                 <!-- Interactive Part A: 30-Second Speaker Booth -->
                 <div class="interactive-panel booth-panel reveal" id="speaker-booth">
                     <div class="panel-header-row">
@@ -646,7 +698,9 @@
                         </div>
                     </div>
                 </div>
+                    </div>
 
+                    <div class="exp-tabpanel" role="tabpanel" id="exp-panel-analyzer" aria-labelledby="exp-tab-analyzer" hidden>
                 <!-- Interactive Tool B: Rehearse Smarter — Speech Script Analyzer -->
                 <div class="interactive-panel analyzer-panel reveal" id="script-analyzer">
                     <div class="panel-header-row panel-header-compact">
@@ -724,9 +778,9 @@
 
                     <p class="tool-honesty-note">Client-side only &mdash; nothing is uploaded or stored.</p>
                 </div>
+                    </div>
 
-                <!-- Interactive Part B & C: Quiz + Streak Ladder -->
-                <div class="interactive-split">
+                    <div class="exp-tabpanel" role="tabpanel" id="exp-panel-quiz" aria-labelledby="exp-tab-quiz" hidden>
                     <!-- B. Find Your Circle Quiz -->
                     <div class="interactive-panel quiz-panel reveal" id="circle-quiz">
                         <div class="confetti-burst" id="quiz-confetti" aria-hidden="true"></div>
@@ -765,7 +819,9 @@
                             </div>
                         </div>
                     </div>
+                    </div>
 
+                    <div class="exp-tabpanel" role="tabpanel" id="exp-panel-streak" aria-labelledby="exp-tab-streak" hidden>
                     <!-- C. Certificate Streak Ladder -->
                     <div class="interactive-panel streak-panel reveal" id="streak-ladder">
                         <div class="panel-header-compact">
@@ -842,8 +898,9 @@
                             <p class="verifier-honesty-note">Demo verifier &mdash; checks against a sample registry in this redesign.</p>
                         </div>
                     </div>
-                </div>
+                    </div>
 
+                    <div class="exp-tabpanel" role="tabpanel" id="exp-panel-flashcards" aria-labelledby="exp-tab-flashcards" hidden>
                 <!-- D. Mind Nutrients Flashcards -->
                 <div class="interactive-panel flashcards-panel reveal" id="flashcards">
                     <div class="panel-header-row panel-header-compact">
@@ -898,6 +955,8 @@
                         <button type="button" class="btn btn-outline-light flashcard-shuffle-btn" id="flashcard-shuffle">Shuffle</button>
                     </div>
                 </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -948,7 +1007,7 @@
                     <p class="challenge-honesty-note">No backend &mdash; your ticked days save directly in <code>localStorage</code> on your own device.</p>
                 </div>
 
-                <div class="challenge-grid" id="challenge-grid"></div>
+                <div class="challenge-weeks" id="challenge-weeks"></div>
             </div>
         </section>
 
@@ -1581,20 +1640,6 @@
             </div>
 
             <div class="footer-col">
-                <h4>Initiatives</h4>
-                <ul>
-                    <li><button type="button" class="footer-modal-link" data-initiative="speaker-booth">30-Second Speaker Booth</button></li>
-                    <li><button type="button" class="footer-modal-link" data-initiative="fluency-chapters">Fluency Chapters</button></li>
-                    <li><button type="button" class="footer-modal-link" data-initiative="connect-circle">Connect Circle</button></li>
-                    <li><button type="button" class="footer-modal-link" data-initiative="mind-nutrients">Mind Nutrients</button></li>
-                    <li><button type="button" class="footer-modal-link" data-initiative="startup-launchpad">Startup Launchpad</button></li>
-                    <li><button type="button" class="footer-modal-link" data-initiative="leader-talks">Leader Talks</button></li>
-                    <li><button type="button" class="footer-modal-link" data-initiative="debates-battles">Debates &amp; Battles</button></li>
-                    <li><button type="button" class="footer-modal-link" data-initiative="workshops-meetups">Workshops &amp; Meetups</button></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
                 <h4>Connect</h4>
                 <ul class="footer-contact-list">
                     <li><span>Community WhatsApp:</span> <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer">+91 83838 48516</a></li>
@@ -1769,6 +1814,7 @@
                                 id="login-email"
                                 name="email"
                                 autocomplete="email"
+                                value="demo@interactup.in"
                                 placeholder="demo@interactup.in"
                                 required
                             >

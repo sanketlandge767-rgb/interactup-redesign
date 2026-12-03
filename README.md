@@ -15,7 +15,7 @@ A ground-up redesign and static web application for **InteractUp**, a 100% free 
 
 ## Key Features
 
-1. **Sticky Glass Navigation & Scroll-Progress Bar:** Active section tracking, accessible `Skip to main content` link, and a working mobile hamburger drawer.
+1. **Sticky Glass Navigation, Announcement Bar & Notifications:** Top dismissible announcement bar (`localStorage`-persisted), Notification Bell dropdown synced directly from the Events & Announcements cards (badge count + `Mark all read` persisted in `localStorage`), visible header **Login** button across desktop & mobile, active section tracking, and mobile drawer.
 2. **Hero & Live Animated Counters:** Built around InteractUp's guiding line (*"You don't have to be great to start, but you have to start to be great"*) with CSS gradient mesh and animated impact counters.
 3. **Choose Your Path (4-Audience Tab System):** Tailored value propositions, 3 concrete benefits, and pre-filled Join CTAs for:
    - **Students & Young Professionals**
@@ -23,13 +23,13 @@ A ground-up redesign and static web application for **InteractUp**, a 100% free 
    - **Companies, Brands & Potential Partners**
    - **Communities, Event Participants & Aspiring Entrepreneurs**
 4. **Initiatives Grid (01–08) + Accessible Modal:** Complete cards for *30-Second Speaker Booth*, *Fluency Chapters*, *Connect Circle*, *Mind Nutrients*, *Startup Launchpad*, *Leader Talks*, *Debates & Battles*, and *Workshops & Meetups*. Each opens a modal detailing what it is, who it is for, and how to join.
-5. **Interactive Zone (Centrepiece):**
+5. **Interactive Zone — Tabbed 5-Tool Workspace (`#experiences`):** State-preserving sliding tab bar (*Speak Booth · Script Analyzer · Find Your Circle · Streak & Verify · Flashcards*) keeping timers, drafts, and progress intact across tab switches:
    - **30-Second Speaker Booth:** Random impromptu prompt picker (13 prompts), 30-second countdown, animated waveform, optional Web Speech API microphone capture with graceful fallback, and a Practice Diagnostic scorecard (time spoken, pace estimate, motivational feedback, and Fluency Chapters CTA).
    - **Speech Script Analyzer (`#script-analyzer`):** 100% client-side script check below the Speaker Booth computing word & sentence count, natural (`130 WPM`) and custom-pace speaking time, filler breakdown (`um`, `uh`, `like`, `actually`, `basically`, `literally`, `you know`, sentence-start `so`), long-sentence breath warnings (`> 25` words), and numeric verdicts with zero uploads or storage.
    - **Find Your Circle Quiz:** 3-question interactive matcher recommending the best-fitting InteractUp initiative with direct Join pre-selection.
    - **Certificate Streak Ladder (Levels 1–5) & Demo Certificate Verifier (`#cert-verifier`):** Interactive milestone explorer paired directly underneath with a demo Certificate Verifier checking format (`IU-CERT-L<1-5>-<4 digits>`) against a 3-record sample registry (`IU-CERT-L3-4821` matching the Demo Member Portal dashboard, `IU-CERT-L5-9001`, `IU-CERT-L1-1024`).
    - **Mind Nutrients Flashcards (`#flashcards`):** 12-card interactive deck (`Word Power`, `Speaking Tips`, `Quick Drills`) with 3D CSS flip, keyboard-accessible controls (`Previous`, `Flip`, `Next`, `Shuffle`), distinct category chips, and progress indicator.
-6. **30-Day Confidence Challenge (`#challenge`):** 30 progressive daily speaking micro-tasks saved in `localStorage` on the user's own device (no backend), mapped to existing L1–L5 Streak Levels with progress bar, milestone prompts (Days 7/14/21), Day 30 confetti + achievement copy summary, and confirmed reset.
+6. **30-Day Confidence Challenge (`#challenge`):** 30 progressive daily speaking micro-tasks organized in 4 collapsible Week Accordions (Week 1 open by default), saved in `localStorage` on the user's own device (no backend), mapped to existing L1–L5 Streak Levels with progress bar, milestone prompts (Days 7/14/21), Day 30 confetti + achievement copy summary, and confirmed reset.
 7. **Events & Announcements Filter:** Working category filter (`All`, `Community`, `Opportunities`, `Events`) without fabricated calendar dates.
 8. **Illustrated Event Gallery — "Moments at InteractUp" (`#gallery`):** Explicitly labelled illustrated tour with 8 pure CSS + inline SVG session tiles, animated category filters (`All`, `Speaking`, `Debates`, `Workshops`, `Community`), live count readout (`Showing X of 8`), and accessible lightbox modal.
 9. **Impact & National Core Committee:** Role-only community stories and an interactive tenure switcher (`2026–27`, `2025–26`, `Founding`) highlighting Leadership, Operations, Events, and Media wings.

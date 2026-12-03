@@ -13,10 +13,12 @@ document.addEventListener("DOMContentLoaded", () => {
     initScrollEffects();
     initParallax(prefersReducedMotion);
     initMobileMenu();
+    initNotifications(prefersReducedMotion);
     initScrollReveal(prefersReducedMotion);
     initCounters(prefersReducedMotion);
     initPathTabs();
     const modalController = initInitiativeModal(prefersReducedMotion);
+    initExperienceTabs();
     initSpeakerBooth(prefersReducedMotion);
     initSpeechAnalyzer();
     initCircleQuiz(prefersReducedMotion);
@@ -32,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initPreselectLinks();
     initJoinForm();
     initBackToTop();
+    initScrollableTabBars(prefersReducedMotion);
     initMemberPortal(prefersReducedMotion);
 });
 
@@ -257,7 +260,7 @@ function initScrollReveal(prefersReducedMotion) {
                 }
             });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+        { threshold: 0.02, rootMargin: "0px 0px 40px 0px" }
     );
 
     items.forEach((el) => observer.observe(el));
@@ -1843,8 +1846,15 @@ function initMemberPortal(prefersReducedMotion) {
             history.pushState({ portal: true }, "", "#portal");
         }
 
-        const focusTarget = dashboardView && !dashboardView.hidden ? dashBackBtn : emailInput;
-        setTimeout(() => focusTarget?.focus(), 40);
+        if (emailInput && !emailInput.value.trim()) {
+            emailInput.value = DEMO_EMAIL;
+        }
+
+        const focusTarget = dashboardView && !dashboardView.hidden ? dashBackBtn : passcodeInput;
+        setTimeout(() => {
+            focusTarget?.focus({ preventScroll: true });
+            portal.scrollTop = 0;
+        }, 40);
     };
 
     const closePortal = ({ skipHistory = false, scrollTargetId = null } = {}) => {
@@ -2599,8 +2609,15 @@ const CHALLENGE_TASKS = [
     { day: 30, phase: "Days 24–30 · Stage-Ready", title: "Full Mock Intro + Topic Finale", howTo: "Deliver a crisp 30-second self-intro directly into a confident 3-minute topic talk and close.", time: "10 min" }
 ];
 
+const CHALLENGE_WEEKS = [
+    { id: "week-1", title: "Week 1 · Days 1–7 Basics", days: [1, 2, 3, 4, 5, 6, 7], defaultOpen: true },
+    { id: "week-2", title: "Week 2 · Days 8–15 Expression", days: [8, 9, 10, 11, 12, 13, 14, 15], defaultOpen: false },
+    { id: "week-3", title: "Week 3 · Days 16–23 Performance", days: [16, 17, 18, 19, 20, 21, 22, 23], defaultOpen: false },
+    { id: "week-4", title: "Week 4 · Days 24–30 Stage-Ready", days: [24, 25, 26, 27, 28, 29, 30], defaultOpen: false }
+];
+
 function initConfidenceChallenge(prefersReducedMotion) {
-    const grid = document.getElementById("challenge-grid");
+    const weeksWrap = document.getElementById("challenge-weeks");
     const countTextEl = document.getElementById("challenge-count-text");
     const pctTextEl = document.getElementById("challenge-pct-text");
     const levelBadgeEl = document.getElementById("challenge-level-badge");
@@ -2615,7 +2632,7 @@ function initConfidenceChallenge(prefersReducedMotion) {
     const resetYesBtn = document.getElementById("challenge-reset-yes");
     const resetNoBtn = document.getElementById("challenge-reset-no");
 
-    if (!grid) return;
+    if (!weeksWrap) return;
 
     const loadCompleted = () => {
         try {
@@ -2645,6 +2662,7 @@ function initConfidenceChallenge(prefersReducedMotion) {
 
     const completedSet = loadCompleted();
     let prevCount = completedSet.size;
+    const weekCountBadges = [];
 
     const renderStatus = ({ allowConfetti = false } = {}) => {
         const count = completedSet.size;
@@ -2657,6 +2675,11 @@ function initConfidenceChallenge(prefersReducedMotion) {
         if (levelBadgeEl) levelBadgeEl.textContent = `Level ${lvl} · ${lvlInfo.title}`;
         if (progressFillEl) progressFillEl.style.width = `${pct}%`;
         if (progressBarEl) progressBarEl.setAttribute("aria-valuenow", String(count));
+
+        weekCountBadges.forEach(({ week, el }) => {
+            const doneInWeek = week.days.filter((d) => completedSet.has(d)).length;
+            el.textContent = `${doneInWeek} / ${week.days.length} done`;
+        });
 
         if (milestoneBannerEl) {
             if (count >= 21 && count < 30) {
@@ -2683,9 +2706,7 @@ function initConfidenceChallenge(prefersReducedMotion) {
         prevCount = count;
     };
 
-    // Build all 30 task cards
-    grid.innerHTML = "";
-    CHALLENGE_TASKS.forEach((task) => {
+    const buildTaskCard = (task) => {
         const isDone = completedSet.has(task.day);
         const card = document.createElement("article");
         card.className = `challenge-card${isDone ? " is-completed" : ""}`;
@@ -2753,7 +2774,73 @@ function initConfidenceChallenge(prefersReducedMotion) {
         });
 
         card.append(topRow, label, descP);
-        grid.appendChild(card);
+        return card;
+    };
+
+    // Render 4 collapsible week accordions (Week 1 open by default)
+    weeksWrap.innerHTML = "";
+    const taskByDay = new Map(CHALLENGE_TASKS.map((t) => [t.day, t]));
+
+    CHALLENGE_WEEKS.forEach((week) => {
+        const weekEl = document.createElement("div");
+        weekEl.className = `challenge-week${week.defaultOpen ? " is-open" : ""}`;
+        weekEl.id = `challenge-${week.id}`;
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "challenge-week-trigger";
+        trigger.setAttribute("aria-expanded", String(week.defaultOpen));
+        trigger.setAttribute("aria-controls", `challenge-body-${week.id}`);
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "challenge-week-title";
+        titleSpan.textContent = week.title;
+
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "challenge-week-meta";
+
+        const countSpan = document.createElement("span");
+        countSpan.className = "challenge-week-count";
+        weekCountBadges.push({ week, el: countSpan });
+
+        const chevSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        chevSvg.setAttribute("class", "challenge-week-chev");
+        chevSvg.setAttribute("viewBox", "0 0 24 24");
+        chevSvg.setAttribute("fill", "none");
+        chevSvg.setAttribute("stroke", "currentColor");
+        chevSvg.setAttribute("stroke-width", "2.4");
+        chevSvg.setAttribute("stroke-linecap", "round");
+        chevSvg.setAttribute("stroke-linejoin", "round");
+        chevSvg.setAttribute("aria-hidden", "true");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "m6 9 6 6 6-6");
+        chevSvg.appendChild(path);
+
+        metaSpan.append(countSpan, chevSvg);
+        trigger.append(titleSpan, metaSpan);
+
+        const body = document.createElement("div");
+        body.className = "challenge-week-body";
+        body.id = `challenge-body-${week.id}`;
+        body.hidden = !week.defaultOpen;
+
+        const grid = document.createElement("div");
+        grid.className = "challenge-grid";
+        week.days.forEach((dayNum) => {
+            const task = taskByDay.get(dayNum);
+            if (task) grid.appendChild(buildTaskCard(task));
+        });
+
+        body.appendChild(grid);
+        trigger.addEventListener("click", () => {
+            const open = trigger.getAttribute("aria-expanded") === "true";
+            trigger.setAttribute("aria-expanded", String(!open));
+            body.hidden = open;
+            weekEl.classList.toggle("is-open", !open);
+        });
+
+        weekEl.append(trigger, body);
+        weeksWrap.appendChild(weekEl);
     });
 
     copyBtn?.addEventListener("click", () => {
@@ -2778,7 +2865,7 @@ function initConfidenceChallenge(prefersReducedMotion) {
     resetYesBtn?.addEventListener("click", () => {
         completedSet.clear();
         saveCompleted(completedSet);
-        grid.querySelectorAll(".challenge-card").forEach((card) => {
+        weeksWrap.querySelectorAll(".challenge-card").forEach((card) => {
             card.classList.remove("is-completed");
             const cb = card.querySelector(".challenge-checkbox");
             if (cb) cb.checked = false;
@@ -2789,4 +2876,319 @@ function initConfidenceChallenge(prefersReducedMotion) {
     });
 
     renderStatus({ allowConfetti: false });
+}
+
+/* --------------------------------------------------------------------------
+   20. Interactive Zone 5-Tool Tabs (State-Preserving DOM Display Switch)
+   -------------------------------------------------------------------------- */
+function initExperienceTabs() {
+    const tablist = document.querySelector(".exp-tablist");
+    const indicator = document.getElementById("exp-tab-indicator");
+    const tabs = Array.from(document.querySelectorAll(".exp-tab"));
+    const panels = Array.from(document.querySelectorAll(".exp-tabpanel"));
+    if (!tablist || !tabs.length || !panels.length) return;
+
+    const positionIndicator = (activeTab) => {
+        if (!indicator || !activeTab) return;
+        indicator.style.width = `${activeTab.offsetWidth}px`;
+        indicator.style.height = `${activeTab.offsetHeight}px`;
+        indicator.style.transform = `translate3d(${activeTab.offsetLeft - 6}px, ${activeTab.offsetTop - 6}px, 0)`;
+    };
+
+    const activateTab = (tab) => {
+        if (!tab) return;
+        const targetId = tab.getAttribute("aria-controls");
+        tabs.forEach((t) => {
+            const selected = t === tab;
+            t.classList.toggle("active", selected);
+            t.setAttribute("aria-selected", String(selected));
+            t.tabIndex = selected ? 0 : -1;
+        });
+
+        panels.forEach((panel) => {
+            const isTarget = panel.id === targetId;
+            panel.hidden = !isTarget;
+            panel.classList.toggle("active", isTarget);
+            panel.classList.remove("is-entering");
+            if (isTarget) {
+                void panel.offsetWidth;
+                panel.classList.add("is-entering");
+            }
+        });
+
+        requestAnimationFrame(() => positionIndicator(tab));
+    };
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "Home" || event.key === "End") {
+                event.preventDefault();
+                let nextIdx = index;
+                if (event.key === "ArrowRight") nextIdx = (index + 1) % tabs.length;
+                else if (event.key === "ArrowLeft") nextIdx = (index - 1 + tabs.length) % tabs.length;
+                else if (event.key === "Home") nextIdx = 0;
+                else if (event.key === "End") nextIdx = tabs.length - 1;
+                const next = tabs[nextIdx];
+                activateTab(next);
+                next.focus();
+            }
+        });
+    });
+
+    const targetToTabMap = {
+        "speaker-booth": "exp-tab-booth",
+        "exp-panel-booth": "exp-tab-booth",
+        "script-analyzer": "exp-tab-analyzer",
+        "exp-panel-analyzer": "exp-tab-analyzer",
+        "circle-quiz": "exp-tab-quiz",
+        "exp-panel-quiz": "exp-tab-quiz",
+        "streak-ladder": "exp-tab-streak",
+        "cert-verifier": "exp-tab-streak",
+        "exp-panel-streak": "exp-tab-streak",
+        "flashcards": "exp-tab-flashcards",
+        "exp-panel-flashcards": "exp-tab-flashcards"
+    };
+
+    const syncTabFromId = (rawId) => {
+        const cleanId = (rawId || "").replace(/^#/, "");
+        const tabId = targetToTabMap[cleanId];
+        if (!tabId) return false;
+        const tabBtn = document.getElementById(tabId);
+        if (tabBtn) activateTab(tabBtn);
+        return true;
+    };
+
+    document.addEventListener("click", (event) => {
+        const anchor = event.target.closest('a[href^="#"]');
+        if (!anchor) return;
+        const hash = anchor.getAttribute("href");
+        if (hash && syncTabFromId(hash)) {
+            const target = document.getElementById(hash.slice(1));
+            if (target) {
+                event.preventDefault();
+                target.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    });
+
+    window.addEventListener("hashchange", () => syncTabFromId(location.hash));
+    if (location.hash) syncTabFromId(location.hash);
+
+    const initial = tabs.find((t) => t.classList.contains("active")) || tabs[0];
+    requestAnimationFrame(() => positionIndicator(initial));
+    window.addEventListener("resize", () => {
+        const current = tabs.find((t) => t.classList.contains("active")) || tabs[0];
+        positionIndicator(current);
+    });
+}
+
+/* --------------------------------------------------------------------------
+   21. Notifications Bar & Header Bell (Single Source: #announcements-grid)
+   -------------------------------------------------------------------------- */
+const ANNOUNCE_DISMISSED_KEY = "interactup-announce-bar-dismissed";
+const NOTIF_READ_KEY = "interactup-notif-read";
+
+function initNotifications(prefersReducedMotion) {
+    const bar = document.getElementById("announcement-bar");
+    const barText = document.getElementById("announce-bar-text");
+    const barView = document.getElementById("announce-bar-view");
+    const barClose = document.getElementById("announce-bar-close");
+
+    const wrapper = document.getElementById("notif-wrapper");
+    const bellBtn = document.getElementById("notif-bell-btn");
+    const badgeEl = document.getElementById("notif-badge");
+    const dropdown = document.getElementById("notif-dropdown");
+    const listEl = document.getElementById("notif-list");
+    const markReadBtn = document.getElementById("notif-mark-read");
+
+    const sourceCards = Array.from(document.querySelectorAll("#announcements-grid .announcement-card"));
+    const announcements = sourceCards.map((card, index) => ({
+        index,
+        card,
+        title: card.querySelector("h3")?.textContent?.trim() || "Announcement",
+        category: card.querySelector(".announce-cat")?.textContent?.trim() || "Update",
+        status: card.querySelector(".announce-status")?.textContent?.trim() || ""
+    }));
+
+    // B1: Top Announcement Bar
+    if (bar && announcements.length > 0) {
+        let dismissed = false;
+        try {
+            dismissed = localStorage.getItem(ANNOUNCE_DISMISSED_KEY) === "1";
+        } catch {}
+
+        if (dismissed) {
+            bar.hidden = true;
+            document.documentElement.setAttribute("data-announce-dismissed", "true");
+        } else if (barText) {
+            const first = announcements[0];
+            barText.textContent = `${first.title}${first.status ? ` — ${first.status}` : ""}`;
+        }
+
+        barClose?.addEventListener("click", () => {
+            bar.hidden = true;
+            document.documentElement.setAttribute("data-announce-dismissed", "true");
+            try {
+                localStorage.setItem(ANNOUNCE_DISMISSED_KEY, "1");
+            } catch {}
+        });
+
+        barView?.addEventListener("click", (event) => {
+            event.preventDefault();
+            document.getElementById("announcements")?.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth"
+            });
+        });
+    }
+
+    // B2: Notification Bell & Dropdown
+    if (!wrapper || !bellBtn || !dropdown || !listEl) return;
+
+    let isRead = false;
+    try {
+        isRead = localStorage.getItem(NOTIF_READ_KEY) === "1";
+    } catch {}
+
+    const renderReadState = () => {
+        const unreadCount = isRead ? 0 : announcements.length;
+        if (badgeEl) {
+            badgeEl.textContent = String(unreadCount);
+            badgeEl.hidden = unreadCount === 0;
+        }
+        bellBtn.setAttribute("aria-label", `Notifications (${unreadCount} unread)`);
+        listEl.querySelectorAll(".notif-item-btn").forEach((btn) => {
+            btn.classList.toggle("is-unread", !isRead);
+        });
+    };
+
+    const setOpen = (open) => {
+        dropdown.hidden = !open;
+        bellBtn.setAttribute("aria-expanded", String(open));
+    };
+
+    listEl.innerHTML = "";
+    announcements.forEach((item) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "notif-item-btn";
+
+        const top = document.createElement("span");
+        top.className = "notif-item-top";
+
+        const cat = document.createElement("span");
+        cat.className = "notif-item-cat";
+        cat.textContent = item.category;
+
+        const status = document.createElement("span");
+        status.className = "notif-item-status";
+        status.textContent = item.status;
+
+        top.append(cat, status);
+
+        const title = document.createElement("span");
+        title.className = "notif-item-title";
+        title.textContent = item.title;
+
+        btn.append(top, title);
+        btn.addEventListener("click", () => {
+            setOpen(false);
+            const allFilterBtn = document.querySelector('#announcements .filter-btn[data-filter="all"]');
+            if (item.card.hidden && allFilterBtn) {
+                allFilterBtn.click();
+            }
+            const targetSection = document.getElementById("announcements");
+            targetSection?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+            sourceCards.forEach((c) => c.classList.remove("is-carousel-active"));
+            item.card.classList.add("is-carousel-active");
+        });
+
+        li.appendChild(btn);
+        listEl.appendChild(li);
+    });
+
+    renderReadState();
+
+    bellBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setOpen(dropdown.hidden);
+    });
+
+    markReadBtn?.addEventListener("click", () => {
+        isRead = true;
+        try {
+            localStorage.setItem(NOTIF_READ_KEY, "1");
+        } catch {}
+        renderReadState();
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!dropdown.hidden && !wrapper.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !dropdown.hidden) {
+            event.stopPropagation();
+            setOpen(false);
+            bellBtn.focus();
+        }
+    });
+}
+
+/* --------------------------------------------------------------------------
+   22. Scrollable Tab & Filter Bars (Fade Hints + Active Auto-Scroll)
+   -------------------------------------------------------------------------- */
+function initScrollableTabBars(prefersReducedMotion) {
+    const tracks = Array.from(
+        document.querySelectorAll(".exp-tablist, .path-tablist, .streak-levels, .tenure-tabs, .filter-group")
+    );
+    if (!tracks.length) return;
+
+    const updateTrackFade = (track) => {
+        const overflow = track.scrollWidth > track.clientWidth + 2;
+        if (!overflow) {
+            track.classList.remove("can-scroll-left", "can-scroll-right");
+            return;
+        }
+        const canLeft = track.scrollLeft > 4;
+        const canRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
+        track.classList.toggle("can-scroll-left", canLeft);
+        track.classList.toggle("can-scroll-right", canRight);
+    };
+
+    const scrollBtnIntoView = (track, btn) => {
+        if (track.scrollWidth <= track.clientWidth + 2) return;
+        const targetLeft = btn.offsetLeft - (track.clientWidth - btn.offsetWidth) / 2;
+        track.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+    };
+
+    tracks.forEach((track) => {
+        track.classList.add("tab-scroll-track");
+        updateTrackFade(track);
+        track.addEventListener("scroll", () => updateTrackFade(track), { passive: true });
+        track.addEventListener("click", (event) => {
+            const btn = event.target.closest("button");
+            if (!btn) return;
+            scrollBtnIntoView(track, btn);
+            setTimeout(() => updateTrackFade(track), 280);
+        });
+        track.addEventListener("keyup", (event) => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === "Home" || event.key === "End") {
+                const btn = document.activeElement?.closest("button");
+                if (btn && track.contains(btn)) {
+                    scrollBtnIntoView(track, btn);
+                }
+            }
+        });
+    });
+
+    window.addEventListener("resize", () => {
+        tracks.forEach(updateTrackFade);
+    });
 }
