@@ -57,12 +57,24 @@ A ground-up redesign and static web application for **InteractUp**, a 100% free 
 
 ---
 
-## AI Tools Disclosure (Owner to Confirm)
+## Team & Links
 
-> **Note for Submission Owner:** Review and update the checklist below before converting documentation into your final Round 1 `.docx` submission.
+- **Team Name:** AshtraX
+- **Team Leader:** Sanket Landage
+- **Team Members:** Kajal Rajput and Divyanshu Singh Chauhan
+- **Live Website:** https://interactup-redesign.vercel.app/
+- **Submission Source Code:** https://github.com/sanketlandge767-rgb/interactup-redesign
+- **Google Drive Folder (Walkthrough Video):** https://drive.google.com/drive/folders/1Uh_Endw9AtZmUyQNgR6p2Y2uNuMLatfu?usp=sharing
 
-- [ ] **Antigravity AI Coding Assistant** — Used to audit the initial draft, structure semantic HTML/CSS/vanilla JS modules, and verify responsive & accessibility quality gates. *(Confirm exact model/session details if required by Unstop rules.)*
-- [ ] **Other AI / Design Tools (if any):** `[Placeholder — list any additional tools used for copy review, screenshots, or walkthrough recording, or write "None"]`
+---
+
+## Tools & AI Disclosure
+
+- **Technology:** Hand-written HTML5, CSS3 and vanilla JavaScript, with no framework and no build tools. Deployed on Vercel; source hosted on GitHub.
+- **Development:** Google Antigravity was used as the development environment, with an AI coding agent implementing changes from detailed written specifications prepared by the team.
+- **AI assistance:** Muse (Meta AI assistant) was used for auditing the original website, planning the structure and feature set, writing implementation specifications, and reviewing the results against the brief.
+- **Video:** The walkthrough video was screen-recorded from the live deployed website with Playwright and edited with FFmpeg. Its voiceover is a locally generated neural text-to-speech voice using Piper TTS.
+- **Content:** InteractUp's published facts were taken from www.interactup.in. No photographs, testimonials, names or statistics were fabricated, and demo data is labelled as demo wherever it appears.
 
 ---
 

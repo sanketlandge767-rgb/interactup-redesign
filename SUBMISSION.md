@@ -1,17 +1,27 @@
-# Unstop — InteractUp Nexus (Round 1) Submission Checklist
+# Unstop — InteractUp Nexus (Round 1) Submission Summary
 
-**Deadline:** 12 December 2026  
+**Team Name:** AshtraX  
+**Team Leader:** Sanket Landage  
+**Team Members:** Kajal Rajput and Divyanshu Singh Chauhan  
 **Project Folder:** `interactup-redesign`
 
 ---
 
-## Required Deliverables (Fill Before Submitting on Unstop)
+## Submission Deliverables
 
-- [ ] **Live Deployed URL (Vercel):** `________________________________________`
-- [ ] **GitHub Repository Link:** `________________________________________`
-- [ ] **Walkthrough Video Link (Demo of Speaker Booth, Script Analyzer, Verifier, 30-Day Challenge, Flashcards, Illustrated Gallery, Responsive View):** `________________________________________`
-- [ ] **Submission Document (`.docx` containing Project Documentation + Tools & AI Disclosure):** `________________________________________`
-- [ ] **Google Drive Folder Link (shared with public/evaluator view access):** `________________________________________`
+- **Live Website (Vercel):** https://interactup-redesign.vercel.app/
+- **Submission Source Code (GitHub):** https://github.com/sanketlandge767-rgb/interactup-redesign
+- **Google Drive Folder (Walkthrough Video):** https://drive.google.com/drive/folders/1Uh_Endw9AtZmUyQNgR6p2Y2uNuMLatfu?usp=sharing
+
+---
+
+## Tools & AI Disclosure
+
+- **Technology:** Hand-written HTML5, CSS3 and vanilla JavaScript, with no framework and no build tools. Deployed on Vercel; source hosted on GitHub.
+- **Development:** Google Antigravity was used as the development environment, with an AI coding agent implementing changes from detailed written specifications prepared by the team.
+- **AI assistance:** Muse (Meta AI assistant) was used for auditing the original website, planning the structure and feature set, writing implementation specifications, and reviewing the results against the brief.
+- **Video:** The walkthrough video was screen-recorded from the live deployed website with Playwright and edited with FFmpeg. Its voiceover is a locally generated neural text-to-speech voice using Piper TTS.
+- **Content:** InteractUp's published facts were taken from www.interactup.in. No photographs, testimonials, names or statistics were fabricated, and demo data is labelled as demo wherever it appears.
 
 ---
 
@@ -20,6 +30,4 @@
 - [x] Configured `COMMUNITY_WHATSAPP_NUMBER` (`"918383848516"`, InteractUp's public volunteering number) at the top of `script.js`.
 - [x] Added explicitly labelled Illustrated Event Gallery (`#gallery`) with 8 CSS+SVG tiles, category filters, lightbox modal, and Mind Nutrients 12-card Flashcard deck (`#flashcards`).
 - [x] Applied layout compression (Interactive Zone 5-tool tabs, 30-Day Challenge Week Accordions, slim 3-column footer, normalized padding), Announcement Bar + Notification Bell (`localStorage`), visible header Login, and Login fixes (pre-filled email validation, full-ink input text, stacked compact tablet/mobile brand banner).
-- [ ] Confirmed AI Tools Disclosure section in `README.md` and copied accurate details into the `.docx` document.
-- [ ] Tested live Vercel URL on desktop and mobile (`390px` width) after deployment.
-- [ ] Verified all Drive/Video sharing permissions are set to **Anyone with the link can view**.
+- [x] Completed **Tools & AI Disclosure** in `README.md` and `SUBMISSION.md` with verified team and deliverable links.
