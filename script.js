@@ -390,76 +390,148 @@ function initPathTabs() {
    -------------------------------------------------------------------------- */
 const INITIATIVES_DATA = {
     "speaker-booth": {
-        kicker: "01 / Impromptu Speaking",
-        title: "30-Second Speaker Booth",
-        what: "A fast, low-pressure impromptu speaking challenge where participants receive a random prompt and speak for 30 seconds without overthinking.",
-        who: "Students and young professionals who want to stop freezing on stage, organize thoughts quickly, and build speaking momentum.",
-        how: "Try the live 30-Second Speaker Booth right below in the Interactive Zone, or join our weekly community rooms to practice with peers.",
-        interestValue: "30-Second Speaker Booth",
+        kicker: "Practice Format",
+        title: "30-Second Speaker Booth & Fluency Chapters",
+        what: "A structured impromptu and weekly public-speaking track where participants organize thoughts quickly and practice delivering clear arguments.",
+        who: "Students and young professionals building composure, stage confidence, and fluent communication.",
+        how: "Try the live 30-Second Speaker Booth in the Interactive Zone or submit the Join form with Fluency Chapters selected.",
+        interestValue: "Fluency Chapters",
         audienceValue: "Student / Young Professional"
     },
     "fluency-chapters": {
-        kicker: "02 / Weekly Speaking Batches",
+        kicker: "Weekly Speaking Batches",
         title: "Fluency Chapters",
-        what: "Structured weekly speaking batches focused on conquering stage anxiety, improving vocal clarity, and giving constructive peer feedback.",
-        who: "Beginners overcoming stage fear as well as learners building a steady weekly public-speaking habit.",
-        how: "Submit the Join form with Fluency Chapters selected to reserve a free slot in an upcoming weekly batch.",
+        what: "Recurring weekly speaking batches focused on conquering stage anxiety, vocal poise, and structured peer feedback across campuses.",
+        who: "Students overcoming stage hesitation as well as regular speakers strengthening executive communication.",
+        how: "Submit the Join form with Fluency Chapters selected to participate in an upcoming batch.",
         interestValue: "Fluency Chapters",
         audienceValue: "Student / Young Professional"
     },
     "connect-circle": {
-        kicker: "03 / City Meetups & Wellness",
+        kicker: "Five Cities · Peer & Mental Wellness",
         title: "Connect Circle",
-        what: "Offline city meetups and wellness mixers designed around authentic peer conversations and emotional support instead of transactional networking.",
-        who: "Students, young professionals, and builders looking for genuine friendships, balance, and safe spaces.",
-        how: "Express interest via the Join form and choose Connect Circle to hear about upcoming city chapter meetups.",
+        what: "Offline peer and mental-wellness circles hosted in Bangalore, Delhi NCR, Mumbai, Pune, and Hyderabad for candid dialogue and community balance.",
+        who: "Students, early builders, and young professionals seeking grounded peer support without transactional networking.",
+        how: "Express interest via the Join form and choose Connect Circle for city chapter updates.",
         interestValue: "Connect Circle",
         audienceValue: "Community / Entrepreneur"
     },
     "mind-nutrients": {
-        kicker: "04 / Weekly Peer-Teaching",
+        kicker: "Peer Hard-Skills Sessions",
         title: "Mind Nutrients",
-        what: "Intimate weekly peer-teaching circles of 6–7 members where participants break down concepts, frameworks, and perspectives for each other.",
-        who: "Curious learners who grow fastest by teaching, discussing, and questioning ideas in a small, supportive group.",
-        how: "Select Mind Nutrients in the Join form to be placed into a small peer-teaching circle.",
+        what: "Focused peer hard-skills sessions where community members teach, break down frameworks, and exchange practical capability.",
+        who: "Students and emerging professionals who learn best through applied peer instruction and collaborative discussion.",
+        how: "Select Mind Nutrients in the Join form to join an upcoming peer hard-skills session.",
         interestValue: "Mind Nutrients",
         audienceValue: "Student / Young Professional"
     },
+    "inspire-talk": {
+        kicker: "Industry Leader Sessions",
+        title: "InspireTalk",
+        what: "Candid interactive dialogues connecting campus students and community members with experienced industry leaders and mentors.",
+        who: "Students, campus clubs, and professionals seeking grounded practitioner perspective and career guidance.",
+        how: "Join community announcements or request an InspireTalk mentor session for your campus club.",
+        interestValue: "InspireTalk",
+        audienceValue: "Student / Young Professional"
+    },
+    "live-projects": {
+        kicker: "Industry & Research Execution",
+        title: "Live Projects (Audits & Market Research)",
+        what: "Structured field and analytical engagements where student teams execute market research, stock audits, and mystery audits for partner organisations.",
+        who: "College students building real-world portfolio credentials and brand partners seeking structured regional research.",
+        how: "Select Live Projects & Research in the inquiry form to apply as a student or discuss a partner brief.",
+        interestValue: "Live Projects & Research",
+        audienceValue: "Company / Partner"
+    },
     "startup-launchpad": {
-        kicker: "05 / Builders & Founders",
-        title: "Startup Launchpad",
-        what: "A practical builder space offering honest MVP feedback, pitch refinement, and co-founder matching inside the community.",
-        who: "Aspiring student entrepreneurs, early-stage builders, and operators looking for collaborators and candid product critique.",
-        how: "Select Community / Entrepreneur and Startup Launchpad in the Join form to share what you are building.",
+        kicker: "Startup Ecosystem",
+        title: "50K Sprint & Blueprint Syndicate",
+        what: "50K Sprint supports student startup teams (top 2 teams receive Rs 50,000 each), alongside Blueprint Syndicate for early founders refining their venture roadmap.",
+        who: "Student founders, product innovators, and corporate partners interested in campus innovation.",
+        how: "Select Startup Ecosystem or Partnership in the Join form to engage with upcoming cohorts.",
         interestValue: "Startup Launchpad",
         audienceValue: "Community / Entrepreneur"
     },
-    "leader-talks": {
-        kicker: "06 / Practitioner Sessions",
-        title: "Leader Talks",
-        what: "Interactive conversations with experienced practitioners covering leadership, decision-making, career clarity, and real-world lessons.",
-        who: "Students, college chapters, and professionals eager to learn directly from candid Q&A rather than scripted speeches.",
-        how: "Join the community announcements list via the Join form, or partner as a speaker/company through the Partners pathway.",
-        interestValue: "Leader Talks",
-        audienceValue: "Student / Young Professional"
-    },
     "debates-battles": {
-        kicker: "07 / Structured Discourse",
-        title: "Debates & Battles",
-        what: "Lively debates and business case battles where members defend viewpoints, handle rebuttals, and solve real-world scenarios.",
-        who: "Participants ready to test persuasion under time pressure and add to our 400+ solved business casing outlines.",
-        how: "Select Debates & Battles in the Join form to join the next round or organize a campus battle.",
+        kicker: "Speaking Competitions",
+        title: "Debate Fury, JAM 3.0, Mock Press 3.0 & Battle of Nations",
+        what: "Flagship competitive formats including Debate Fury, Just-A-Minute 3.0, Mock Press 3.0, and Battle of Nations testing rapid logic, press defense, and diplomatic persuasion.",
+        who: "Campus speakers, debaters, and institutional delegations stepping up for national recognition.",
+        how: "Select Debates & Speaking Competitions in the inquiry form or establish a campus club to host qualifying rounds.",
         interestValue: "Debates & Battles",
         audienceValue: "Student / Young Professional"
     },
-    "workshops-meetups": {
-        kicker: "08 / Skill Labs & Campus Immersion",
-        title: "Workshops & Meetups",
-        what: "Hands-on workshops, casing labs, and institutional experiences including the University Immersion Program (New Delhi edition).",
-        who: "Individual learners seeking practical skills and colleges looking to host an interactive youth leadership immersion.",
-        how: "Sign up as a student participant or select College / Institution in the Join form to explore hosting a workshop.",
+    "theatre-group": {
+        kicker: "Expression & Presence",
+        title: "Theatre Group",
+        what: "Focused performance and stage-presence exercises helping learners strengthen voice projection, expressive confidence, and audience connection.",
+        who: "Students developing comfort, body language, and expressive delivery on stage.",
+        how: "Choose Workhops / Practice Groups via the Join form to express interest in Theatre Group.",
         interestValue: "Workshops & Meetups",
+        audienceValue: "Student / Young Professional"
+    },
+    "linkedin-booster": {
+        kicker: "Professional Readiness",
+        title: "LinkedIn Booster Group",
+        what: "Peer accountability and professional positioning group focused on clear personal branding, portfolio clarity, and LinkedIn-verifiable credentials.",
+        who: "Students and early-career graduates preparing for internships, placements, and professional outreach.",
+        how: "Select LinkedIn Booster Group or Fluency Chapters in the Join form to participate.",
+        interestValue: "Workshops & Meetups",
+        audienceValue: "Student / Young Professional"
+    },
+    "workshops-meetups": {
+        kicker: "New Delhi Campus Immersion",
+        title: "University Immersion Program, New Delhi",
+        what: "Multi-day student immersion in New Delhi featuring market challenges, collaborative workshops, and live pitch arenas.",
+        who: "Colleges and student delegations seeking structured national exposure and practical corporate-style challenges.",
+        how: "Select College / Institution and Start a Campus Club or University Immersion Program in the inquiry form.",
+        interestValue: "University Immersion Program",
         audienceValue: "College / Institution"
+    },
+    "interactup-professionals": {
+        kicker: "Mentors & Industry",
+        title: "InteractUp Professionals",
+        what: "The professionals-led wing bringing experienced practitioners into InspireTalk dialogues, live project guidance, and judging panels.",
+        who: "Working professionals looking to mentor campus speakers, judge pitch arenas, or guide student audit teams.",
+        how: "Select Company / Partner or Partnership / Collaboration in the Join form to connect with our team.",
+        interestValue: "InspireTalk",
+        audienceValue: "Company / Partner"
+    },
+    "interactup-social": {
+        kicker: "Civic Outreach",
+        title: "InteractUp Social",
+        what: "Youth-led social responsibility and community outreach efforts connecting campus leadership with real civic engagement.",
+        who: "Students and campus chapters committed to pairing personal growth with purposeful social contribution.",
+        how: "Indicate interest in InteractUp Social through the Join form below.",
+        interestValue: "Workshops & Meetups",
+        audienceValue: "Student / Young Professional"
+    },
+    "interactup-international": {
+        kicker: "Global Dialogue",
+        title: "InteractUp International",
+        what: "Cross-border youth dialogue and virtual international editions such as the November 2026 International Youth Summit.",
+        who: "Student delegates, speakers, and debaters seeking international perspective and cross-cultural exchange.",
+        how: "Join community announcements or contact your campus chapter for upcoming virtual delegation slots.",
+        interestValue: "Debates & Battles",
+        audienceValue: "Student / Young Professional"
+    },
+    "startup-group": {
+        kicker: "Founders",
+        title: "Start-Up Group",
+        what: "Peer startup community connecting campus builders alongside 50K Sprint and Blueprint Syndicate.",
+        who: "Aspiring student founders, early-stage product builders, and entrepreneurial teams across campuses.",
+        how: "Select Community / Entrepreneur and Startup Launchpad in the Join form.",
+        interestValue: "Startup Launchpad",
+        audienceValue: "Community / Entrepreneur"
+    },
+    "core-student-community": {
+        kicker: "Campus Base",
+        title: "Core Student Community",
+        what: "The foundational community connecting 6,000+ members across 45+ campus chapters in free speaking, leadership, and career programs.",
+        who: "College students and young learners taking their first step into public speaking and structured peer learning.",
+        how: "Use Join Free in the form below to plug into your nearest campus or online cohort.",
+        interestValue: "Fluency Chapters",
+        audienceValue: "Student / Young Professional"
     }
 };
 
@@ -467,59 +539,59 @@ const GALLERY_DATA = {
     "speaker-booth": {
         kicker: "Gallery · Speaking",
         title: "30-Second Speaker Booth",
-        lead: "Impromptu speaking practice inside a supportive, zero-judgment room.",
+        lead: "Impromptu speaking practice inside a supportive, professionals-guided room.",
         bullets: [
-            "Draw a fresh topic and start speaking from where you stand.",
-            "Structure an opening, point, and close inside a 30-second countdown.",
-            "Build quick thinking clarity and mic comfort among encouraging peers."
+            "Draw a fresh topic and organize your opening point under a 30-second countdown.",
+            "Build rapid structuring clarity without relying on memorized scripts.",
+            "Strengthen mic composure alongside encouraging campus peers."
         ],
         interestValue: "Fluency Chapters",
         audienceValue: "Student / Young Professional"
     },
     "debates-battles": {
-        kicker: "Gallery · Debates",
-        title: "Debates & Battles",
-        lead: "Structured debates and real-world business casing rounds.",
+        kicker: "Gallery · Competitions",
+        title: "Debate Fury, JAM 3.0 & Battle of Nations",
+        lead: "Structured competitive speaking formats and rapid-defense arenas.",
         bullets: [
-            "Present persuasive arguments and handle live counterpoints calmly.",
-            "Work through practical scenarios adding to 400+ solved business casing outlines.",
-            "Sharpen structured reasoning alongside fellow students and young professionals."
+            "Present persuasive arguments calmly across Debate Fury, Just-A-Minute 3.0, and Mock Press 3.0.",
+            "Engage in diplomatic policy simulation in formats like Battle of Nations and BRICS 2026.",
+            "Earn campus and national recognition through structured judging rubrics."
         ],
         interestValue: "Debates & Battles",
         audienceValue: "Student / Young Professional"
     },
     "fluency-chapters": {
         kicker: "Gallery · Speaking",
-        title: "Fluency Chapters",
-        lead: "Guided recurring speaking cohorts built for stage confidence.",
+        title: "Fluency Chapters & Streak System",
+        lead: "Guided recurring cohorts leading toward Bronze–Silver–Gold streak certificates.",
         bullets: [
-            "Practice consistently with peers—contributing to 300+ students beating stage anxiety.",
-            "Focus on steady pace, clarity, and voice poise rather than rote scripts.",
-            "Track cohort milestones toward the Certificate Streak Ladder."
+            "Build reliable weekly speaking habits with constructive mentor feedback.",
+            "Track verified progress across Bronze, Silver, and Gold certificate milestones.",
+            "Carry validated communication readiness into campus placements and internships."
         ],
         interestValue: "Fluency Chapters",
         audienceValue: "Student / Young Professional"
     },
     "skill-workshops": {
-        kicker: "Gallery · Workshops",
-        title: "Skill Workshops",
-        lead: "Interactive workshops and meetups focused on real-world readiness.",
+        kicker: "Gallery · Hard Skills & Mentors",
+        title: "InspireTalk & Live Projects",
+        lead: "Industry leader sessions paired with market research, stock audits, and mystery audits.",
         bullets: [
-            "Break down practical communication frameworks, casing logic, and storytelling.",
-            "Practice collaboratively through live group prompts instead of passive lectures.",
-            "Hosted both online for members and on campus with partner colleges."
+            "Learn practical career decision-making directly during InspireTalk leader dialogues.",
+            "Execute structured market research, stock audits, and mystery audits on Live Projects.",
+            "Bridge classroom theory with verified corporate execution experience."
         ],
-        interestValue: "Workshops & Meetups",
+        interestValue: "Live Projects & Research",
         audienceValue: "College / Institution"
     },
     "connect-circle": {
         kicker: "Gallery · Community",
-        title: "Connect Circle",
-        lead: "Honest conversations, wellness mixers, and authentic peer friendships.",
+        title: "Connect Circle (5 Cities)",
+        lead: "Peer and mental-wellness circles across Bangalore, Delhi NCR, Mumbai, Pune, and Hyderabad.",
         bullets: [
-            "Meet empathetic peers across streams without stiff card-swapping networking.",
-            "Join candid conversations designed around warmth and genuine support.",
-            "Stays 100% free for members seeking real community connection."
+            "Meet supportive peers across campuses and early-career tracks in five major cities.",
+            "Join honest peer and mental-wellness conversations without rigid card-swapping.",
+            "Free community spaces sustained by professionals-led moderation."
         ],
         interestValue: "Connect Circle",
         audienceValue: "Student / Young Professional"
@@ -527,35 +599,35 @@ const GALLERY_DATA = {
     "mind-nutrients": {
         kicker: "Gallery · Community",
         title: "Mind Nutrients",
-        lead: "Intimate peer-teaching circles of 6–7 members learning together.",
+        lead: "Peer hard-skills sessions built on collaborative teaching and practical clarity.",
         bullets: [
-            "Gather in small 6–7 member groups where everyone teaches and asks questions.",
-            "Share concepts, habits, and reflections in supportive small-group formats.",
-            "Strengthen both clarity of thought and confident explanation."
+            "Exchange practical hard skills, analytical frameworks, and peer coaching.",
+            "Develop structured thinking by teaching core concepts concisely to peers.",
+            "Pair seamlessly with Theatre Group stage presence and LinkedIn Booster readiness."
         ],
         interestValue: "Mind Nutrients",
         audienceValue: "Student / Young Professional"
     },
     "leader-talks": {
-        kicker: "Gallery · Workshops",
-        title: "Leader Talks",
-        lead: "Interactive practitioner conversations on leadership and career clarity.",
+        kicker: "Gallery · Startup Ecosystem",
+        title: "50K Sprint & Blueprint Syndicate",
+        lead: "Founder cohorts and innovation sprints backed by structured pitch arenas.",
         bullets: [
-            "Hear directly from experienced practitioners in candid dialogue formats.",
-            "Ask honest questions on decision-making, habits, and navigating early steps.",
-            "Turn practical lessons into peer discussion across student chapters."
+            "Student startup teams compete in 50K Sprint, where the top 2 teams receive Rs 50,000 each.",
+            "Early founders refine business models inside Blueprint Syndicate peer rooms.",
+            "Hands-on feedback alongside corporate and startup committee mentors."
         ],
-        interestValue: "Leader Talks",
-        audienceValue: "Student / Young Professional"
+        interestValue: "Startup Launchpad",
+        audienceValue: "Community / Entrepreneur"
     },
     "university-immersion": {
-        kicker: "Gallery · Community",
+        kicker: "Gallery · Campus Immersion",
         title: "University Immersion Program, New Delhi",
-        lead: "Institutional leadership and communication immersion (New Delhi edition).",
+        lead: "Multi-day student immersion in New Delhi with market challenges and pitch arenas.",
         bullets: [
-            "Brings hands-on speaking labs, workshops, and collaborative sessions to campuses.",
-            "Bridges classroom theory with teamwork, poise, and clear articulation.",
-            "Connects college participants with InteractUp's 5,000+ member network."
+            "Hosted in New Delhi to bring multi-day market challenges and pitch arenas to student delegates.",
+            "Integrates R&D workshops, live presentation rounds, and national committee interaction.",
+            "Connects partner campuses with thousands of members across campuses nationwide."
         ],
         interestValue: "University Immersion Program",
         audienceValue: "College / Institution"
@@ -1026,29 +1098,29 @@ const QUIZ_RECOMMENDATIONS = {
     },
     "mind-nutrients": {
         title: "Mind Nutrients",
-        desc: "Weekly peer-teaching circles of 6–7 members where every participant shares a framework, lesson, or curiosity.",
-        meta: "Best for small-group peer learning (6–7 members) · 100% Free",
+        desc: "Peer hard-skills sessions where members exchange frameworks, technical fluency, and structured explanations.",
+        meta: "Best for peer hard-skills practice · 100% Free",
         interest: "Mind Nutrients",
         audience: "Student / Young Professional"
     },
     "connect-circle": {
         title: "Connect Circle",
-        desc: "City meetups and wellness mixers where genuine conversations and peer support replace ego-driven networking.",
-        meta: "Best for authentic bonds & wellness circles · 100% Free",
+        desc: "Peer and mental-wellness circles active across Bangalore, Delhi NCR, Mumbai, Pune, and Hyderabad.",
+        meta: "Best for peer support & city circles · 100% Free",
         interest: "Connect Circle",
         audience: "Community / Entrepreneur"
     },
     "startup-launchpad": {
-        title: "Startup Launchpad",
-        desc: "Dedicated MVP feedback and co-founder matching sessions tailored for aspiring entrepreneurs and builders.",
-        meta: "Best for founders & early-stage ideas · 100% Free",
+        title: "50K Sprint & Blueprint Syndicate",
+        desc: "Dedicated innovation sprints (top 2 teams receive Rs 50,000 each) and Blueprint Syndicate founder sessions.",
+        meta: "Best for student founders & innovators · 100% Free",
         interest: "Startup Launchpad",
         audience: "Community / Entrepreneur"
     },
     "debates-battles": {
-        title: "Debates & Battles",
-        desc: "Structured debates and case battles connected with InteractUp's 400+ solved business casing outlines.",
-        meta: "Best for persuasion & case problem-solving · 100% Free",
+        title: "Debate Fury, JAM 3.0 & Mock Press 3.0",
+        desc: "Competitive speaking arenas alongside Battle of Nations to sharpen rebuttal and press poise under time pressure.",
+        meta: "Best for persuasion & speaking competitions · 100% Free",
         interest: "Debates & Battles",
         audience: "Student / Young Professional"
     }
@@ -1056,7 +1128,7 @@ const QUIZ_RECOMMENDATIONS = {
 
 function triggerConfetti(confettiEl, prefersReducedMotion) {
     if (prefersReducedMotion || !confettiEl) return;
-    const colors = ["#7C3AED", "#0F172A", "#F59E0B", "#22D3EE"];
+    const colors = ["#1D4ED8", "#0F172A", "#2563EB", "#64748B"];
     confettiEl.innerHTML = "";
     for (let i = 0; i < 18; i += 1) {
         const p = document.createElement("span");
@@ -1188,34 +1260,34 @@ function initCircleQuiz(prefersReducedMotion) {
    -------------------------------------------------------------------------- */
 const STREAK_LEVELS = {
     1: {
-        badge: "Level 1 · Entry Milestone",
+        badge: "Level 1 · Bronze Track Entry",
         cert: "IU-CERT-L1-XXXX",
-        title: "First Mic Step",
-        desc: "Complete your first 30-Second Speaker Booth or Fluency Chapter session to log your starting streak and overcome the hardest step: beginning."
+        title: "First Mic Step (Bronze)",
+        desc: "Complete your starting 30-Second Speaker Booth or Fluency Chapter session to begin your verified participation streak."
     },
     2: {
         badge: "Level 2 · Consistency Builder",
         cert: "IU-CERT-L2-XXXX",
         title: "Weekly Rhythm",
-        desc: "Show up for 3 consecutive weekly Fluency Chapters or Mind Nutrients circles to build reliable speaking momentum."
+        desc: "Maintain consecutive weekly Fluency Chapters or Mind Nutrients hard-skills attendance to build dependable poise."
     },
     3: {
-        badge: "Level 3 · Active Peer Voice",
+        badge: "Level 3 · Silver Streak Tier",
         cert: "IU-CERT-L3-XXXX",
-        title: "Circle Contributor",
-        desc: "Complete 6 active sessions including peer feedback or peer-teaching inside Mind Nutrients (6–7 member circles)."
+        title: "Circle Contributor (Silver)",
+        desc: "Sustain regular speaking rounds, live-project contribution, or active peer feedback inside Mind Nutrients and Connect Circle."
     },
     4: {
-        badge: "Level 4 · Case & Stage Practice",
+        badge: "Level 4 · Competitive & Project Stage",
         cert: "IU-CERT-L4-XXXX",
         title: "Case & Stage Builder",
-        desc: "Reach 10 cumulative sessions across Debates & Battles, business casing outlines, or Startup Launchpad feedback rooms."
+        desc: "Participate consistently across Debate Fury, JAM 3.0, Mock Press 3.0, Live Projects, or 50K Sprint preparation."
     },
     5: {
-        badge: "Level 5 · LinkedIn-Verifiable Milestone",
+        badge: "Level 5 · Gold Verifiable Milestone",
         cert: "IU-CERT-L5-XXXX",
-        title: "Verifiable Milestone Certificate",
-        desc: "Earn an official InteractUp certificate carrying a unique LinkedIn-verifiable ID reflecting sustained participation across the cohort."
+        title: "Gold Streak Certificate",
+        desc: "Earn an official Bronze–Silver–Gold capstone certificate carrying a unique LinkedIn-verifiable ID reflecting sustained cohort commitment."
     }
 };
 
@@ -1422,35 +1494,25 @@ function initAnnouncements(prefersReducedMotion) {
    -------------------------------------------------------------------------- */
 const TENURE_DATA = {
     "2026-27": {
-        summary: "<strong>2026–27 Tenure (Current Cycle):</strong> Scaling weekly Fluency Chapters, University Immersion outreach, and LinkedIn-verifiable Certificate Streaks across 5,000+ active members.",
-        leadership: "Guides national strategy, NGO mission alignment, and inter-chapter mentorship across all 14+ initiatives.",
-        operations: "Coordinates weekly Fluency batches, Mind Nutrients circles of 6–7, and Certificate Streak verification.",
-        events: "Curates Connect Circle city mixers, Debates & Battles, Leader Talks, and University Immersion editions.",
-        media: "Documents member stories, Speaker Booth highlights, and community announcements to welcome new voices."
-    },
-    "2025-26": {
-        summary: "<strong>2025–26 Tenure:</strong> Expanded structured business casing sessions to 400+ solved outlines and launched Startup Launchpad feedback rooms.",
-        leadership: "Established multi-track community pillars uniting public speaking, wellness, and youth entrepreneurship.",
-        operations: "Built repeatable weekly batch onboarding so over 300 students could conquer stage anxiety systematically.",
-        events: "Ran city-level Connect Circle wellness mixers and campus immersion showcases including the New Delhi edition.",
-        media: "Grew organic community storytelling around real peer growth rather than vanity metrics."
+        summary: "<strong>2026–27 National Committees:</strong> Professionals-led governance steering Skill Development, Corporate Partnerships, and Startup Ecosystem programs across campuses.",
+        skill: "Stewards weekly Fluency Chapters, Mind Nutrients peer hard-skills sessions, Theatre Group, LinkedIn Booster Group, and the Bronze–Silver–Gold Streak Certificate System.",
+        corporate: "Manages brand and college partnerships, Live Projects (market research, stock audits, mystery audits), InspireTalk leader sessions, and national event alliances.",
+        startup: "Runs 50K Sprint innovation challenges (top 2 teams receive Rs 50,000 each), Blueprint Syndicate for founders, and campus pitch arenas."
     },
     "founding": {
-        summary: "<strong>Founding Tenure:</strong> Started with a simple belief — you don't have to be great to start, and youth communities should always remain 100% free.",
-        leadership: "Defined InteractUp's NGO foundation and zero-ego peer network culture from day one.",
-        operations: "Piloted the first impromptu speaking rooms and small peer-teaching circles.",
-        events: "Hosted the earliest open-mic style speaking circles and peer debates.",
-        media: "Spread word-of-mouth invitations so students everywhere could join without cost barriers."
+        summary: "<strong>Founding Cycle (2025 · Delhi, India):</strong> Established in 2025 as a free, professionals-led community focused on soft skills, public speaking, communication, personality development, and startup innovation.",
+        skill: "Designed open weekly speaking formats and supportive peer feedback so learners build stage confidence without fee barriers.",
+        corporate: "Framed campus collaboration formats and University Immersion Program models in New Delhi connecting students with industry expectations.",
+        startup: "Laid the groundwork for structured founder circles, live product challenges, and early innovation competitions."
     }
 };
 
 function initCommitteeTenures() {
     const buttons = Array.from(document.querySelectorAll(".tenure-btn"));
     const summaryEl = document.getElementById("tenure-summary");
-    const roleLeadership = document.getElementById("role-leadership");
-    const roleOperations = document.getElementById("role-operations");
-    const roleEvents = document.getElementById("role-events");
-    const roleMedia = document.getElementById("role-media");
+    const roleSkill = document.getElementById("committee-skill");
+    const roleCorporate = document.getElementById("committee-corporate");
+    const roleStartup = document.getElementById("committee-startup");
 
     if (!buttons.length) return;
 
@@ -1466,34 +1528,16 @@ function initCommitteeTenures() {
                 b.setAttribute("aria-selected", String(active));
             });
 
-            summaryEl.innerHTML = info.summary;
-            roleLeadership.textContent = info.leadership;
-            roleOperations.textContent = info.operations;
-            roleEvents.textContent = info.events;
-            roleMedia.textContent = info.media;
+            if (summaryEl) summaryEl.innerHTML = info.summary;
+            if (roleSkill) roleSkill.textContent = info.skill;
+            if (roleCorporate) roleCorporate.textContent = info.corporate;
+            if (roleStartup) roleStartup.textContent = info.startup;
         });
     });
 }
 
-function initCommitteeTilt(prefersReducedMotion) {
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (prefersReducedMotion || !canHover) return;
-
-    const cards = document.querySelectorAll(".committee-card");
-    cards.forEach((card) => {
-        card.addEventListener("mousemove", (event) => {
-            const rect = card.getBoundingClientRect();
-            const px = (event.clientX - rect.left) / rect.width - 0.5;
-            const py = (event.clientY - rect.top) / rect.height - 0.5;
-            const rotY = (px * 12).toFixed(2);
-            const rotX = (-py * 12).toFixed(2);
-            card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
-        });
-
-        card.addEventListener("mouseleave", () => {
-            card.style.transform = "";
-        });
-    });
+function initCommitteeTilt() {
+    // Intentionally kept flat for a restrained corporate aesthetic.
 }
 
 /* --------------------------------------------------------------------------
@@ -2593,7 +2637,7 @@ const CHALLENGE_TASKS = [
     // Days 16-23: Performance
     { day: 16, phase: "Days 16–23 · Performance", title: "Debate Both Sides", howTo: "Argue FOR one motion for 45 seconds, pause, then argue AGAINST the exact same motion.", time: "6 min" },
     { day: 17, phase: "Days 16–23 · Performance", title: "Speaker Booth Impromptu", howTo: "Draw a random topic in the 30-Second Speaker Booth above and complete two live rounds.", time: "5 min", linkHref: "#speaker-booth", linkText: "Open Speaker Booth" },
-    { day: 18, phase: "Days 16–23 · Performance", title: "Explain Like Teaching a Peer", howTo: "Teach one concept aloud as if guiding a 6–7 member Mind Nutrients peer circle.", time: "7 min" },
+    { day: 18, phase: "Days 16–23 · Performance", title: "Explain Like Teaching a Peer", howTo: "Teach one practical hard-skill concept aloud as if guiding a Mind Nutrients peer session.", time: "7 min" },
     { day: 19, phase: "Days 16–23 · Performance", title: "One-Object 60s Pitch", howTo: "Pick up the nearest object beside you and pitch who needs it and why in 60 seconds flat.", time: "5 min" },
     { day: 20, phase: "Days 16–23 · Performance", title: "Calm Rebuttal Response", howTo: "State an opinion for 45 seconds, then answer a tough 'Why might that fail?' prompt calmly.", time: "6 min" },
     { day: 21, phase: "Days 16–23 · Performance", title: "Rapid P-E-P Sprint", howTo: "Answer three prompts back-to-back in 30 seconds each using Point, Example, Point.", time: "6 min" },
